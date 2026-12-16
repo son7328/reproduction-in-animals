@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reproduction in Animals — Interactive Science Lab V3 (KHĐS5)</title>
+  <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+:root, :host {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-emerald-50: oklch(97.9% 0.021 166.113);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(50.8% 0.118 165.612);
+  --color-emerald-800: oklch(43.2% 0.095 166.913);
+  --color-emerald-950: oklch(26.2% 0.051 172.552);
+  --color-sky-50: oklch(97.7% 0.013 236.62);
+  --color-sky-200: oklch(90.1% 0.058 230.902);
+  --color-sky-600: oklch(58.8% 0.158 241.966);
+  --color-sky-700: oklch(50% 0.134 242.749);
+  --color-sky-900: oklch(39.1% 0.09 240.876);
+  --color-blue-50: oklch(97% 0.014 254.604);
+  --color-blue-200: oklch(88.2% 0.059 254.128);
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-blue-700: oklch(48.8% 0.243 264.376);
+  --color-blue-800: oklch(42.4% 0.199 265.638);
+  --color-blue-900: oklch(37.9% 0.146 265.522);
+  --color-indigo-50: oklch(96.2% 0.018 272.314);
+  --color-indigo-100: oklch(93% 0.034 272.788);
+  --color-indigo-200: oklch(87% 0.065 274.039);
+  --color-indigo-400: oklch(67.3% 0.182 276.935);
+  --color-indigo-700: oklch(45.7% 0.24 277.023);
+  --color-indigo-800: oklch(39.8% 0.195 277.366);
+  --color-indigo-900: oklch(35.9% 0.144 278.697);
+  --color-rose-100: oklch(94.1% 0.03 12.58);
+  --color-rose-400: oklch(71.2% 0.194 13.428);
+  --color-rose-800: oklch(45.5% 0.188 13.697);
+  --color-slate-50: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-500: oklch(55.4% 0.046 257.417);
+  --color-slate-600: oklch(44.6% 0.043 257.281);
+  --color-slate-700: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-gray-300: oklch(87.2% 0.01 258.338);
+  --color-white: #fff;
+  --spacing: 0.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --leading-relaxed: 1.625;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html, :host {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+  font-feature-settings: var(--default-font-feature-settings, normal);
+  font-variation-settings: var(--default-font-variation-settings, normal);
+  -webkit-tap-highlight-color: transparent;
+}
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+b, strong {
+  font-weight: bolder;
+}
+code, kbd, samp, pre {
+  font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+  font-feature-settings: var(--default-mono-font-feature-settings, normal);
+  font-variation-settings: var(--default-mono-font-variation-settings, normal);
+  font-size: 1em;
+}
+small {
+  font-size: 80%;
+}
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+:-moz-focusring {
+  outline: auto;
+}
+progress {
+  vertical-align: baseline;
+}
+summary {
+  display: list-item;
+}
+ol, ul, menu {
+  list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+::placeholder {
+  opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+    color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
+  }
+}
+textarea {
+  resize: vertical;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+  min-height: 1lh;
+  text-align: inherit;
+}
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+  appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  height: auto;
+}
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+.visible {
+  visibility: visible;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.relative {
+  position: relative;
+}
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+.mt-0\.5 {
+  margin-top: calc(var(--spacing) * 0.5);
+}
+.mt-1 {
+  margin-top: calc(var(--spacing) * 1);
+}
+.mt-1\.5 {
+  margin-top: calc(var(--spacing) * 1.5);
+}
+.mt-3 {
+  margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+  margin-top: calc(var(--spacing) * 4);
+}
+.mb-1 {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+.mb-3 {
+  margin-bottom: calc(var(--spacing) * 3);
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.table {
+  display: table;
+}
+.h-4 {
+  height: calc(var(--spacing) * 4);
+}
+.h-6 {
+  height: calc(var(--spacing) * 6);
+}
+.h-auto {
+  height: auto;
+}
+.h-full {
+  height: 100%;
+}
+.w-4 {
+  width: calc(var(--spacing) * 4);
+}
+.w-11 {
+  width: calc(var(--spacing) * 11);
+}
+.w-full {
+  width: 100%;
+}
+.max-w-\[230px\] {
+  max-width: 230px;
+}
+.flex-1 {
+  flex: 1;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.grow {
+  flex-grow: 1;
+}
+.transform {
+  transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.resize {
+  resize: both;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-1 {
+  gap: calc(var(--spacing) * 1);
+}
+.gap-1\.5 {
+  gap: calc(var(--spacing) * 1.5);
+}
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+.gap-4 {
+  gap: calc(var(--spacing) * 4);
+}
+.gap-5 {
+  gap: calc(var(--spacing) * 5);
+}
+.space-y-2 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-2\.5 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-3 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-4 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.space-y-5 {
+  :where(& > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+.rounded-full {
+  border-radius: calc(infinity * 1px);
+}
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+.border {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+.border-2 {
+  border-style: var(--tw-border-style);
+  border-width: 2px;
+}
+.border-t {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+.border-amber-200 {
+  border-color: var(--color-amber-200);
+}
+.border-amber-300 {
+  border-color: var(--color-amber-300);
+}
+.border-blue-200 {
+  border-color: var(--color-blue-200);
+}
+.border-blue-600 {
+  border-color: var(--color-blue-600);
+}
+.border-blue-700 {
+  border-color: var(--color-blue-700);
+}
+.border-emerald-500 {
+  border-color: var(--color-emerald-500);
+}
+.border-indigo-100 {
+  border-color: var(--color-indigo-100);
+}
+.border-indigo-200 {
+  border-color: var(--color-indigo-200);
+}
+.border-sky-200 {
+  border-color: var(--color-sky-200);
+}
+.border-slate-100 {
+  border-color: var(--color-slate-100);
+}
+.border-slate-200 {
+  border-color: var(--color-slate-200);
+}
+.border-slate-300 {
+  border-color: var(--color-slate-300);
+}
+.bg-amber-50 {
+  background-color: var(--color-amber-50);
+}
+.bg-amber-100 {
+  background-color: var(--color-amber-100);
+}
+.bg-blue-50 {
+  background-color: var(--color-blue-50);
+}
+.bg-blue-50\/70 {
+  background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-blue-50) 70%, transparent);
+  }
+}
+.bg-blue-600 {
+  background-color: var(--color-blue-600);
+}
+.bg-emerald-50 {
+  background-color: var(--color-emerald-50);
+}
+.bg-rose-100 {
+  background-color: var(--color-rose-100);
+}
+.bg-sky-50 {
+  background-color: var(--color-sky-50);
+}
+.bg-slate-50 {
+  background-color: var(--color-slate-50);
+}
+.bg-slate-100 {
+  background-color: var(--color-slate-100);
+}
+.bg-slate-300 {
+  background-color: var(--color-slate-300);
+}
+.bg-white {
+  background-color: var(--color-white);
+}
+.bg-white\/85 {
+  background-color: color-mix(in srgb, #fff 85%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--color-white) 85%, transparent);
+  }
+}
+.bg-gradient-to-br {
+  --tw-gradient-position: to bottom right in oklab;
+  background-image: linear-gradient(var(--tw-gradient-stops));
+}
+.from-indigo-50 {
+  --tw-gradient-from: var(--color-indigo-50);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+.to-blue-50 {
+  --tw-gradient-to: var(--color-blue-50);
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+.p-0\.5 {
+  padding: calc(var(--spacing) * 0.5);
+}
+.p-1 {
+  padding: calc(var(--spacing) * 1);
+}
+.p-2 {
+  padding: calc(var(--spacing) * 2);
+}
+.p-2\.5 {
+  padding: calc(var(--spacing) * 2.5);
+}
+.p-3 {
+  padding: calc(var(--spacing) * 3);
+}
+.p-4 {
+  padding: calc(var(--spacing) * 4);
+}
+.px-2 {
+  padding-inline: calc(var(--spacing) * 2);
+}
+.px-2\.5 {
+  padding-inline: calc(var(--spacing) * 2.5);
+}
+.px-3 {
+  padding-inline: calc(var(--spacing) * 3);
+}
+.px-3\.5 {
+  padding-inline: calc(var(--spacing) * 3.5);
+}
+.px-4 {
+  padding-inline: calc(var(--spacing) * 4);
+}
+.py-0\.5 {
+  padding-block: calc(var(--spacing) * 0.5);
+}
+.py-1 {
+  padding-block: calc(var(--spacing) * 1);
+}
+.py-2\.5 {
+  padding-block: calc(var(--spacing) * 2.5);
+}
+.pt-3 {
+  padding-top: calc(var(--spacing) * 3);
+}
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-base {
+  font-size: var(--text-base);
+  line-height: var(--tw-leading, var(--text-base--line-height));
+}
+.text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xs {
+  font-size: var(--text-xs);
+  line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.leading-relaxed {
+  --tw-leading: var(--leading-relaxed);
+  line-height: var(--leading-relaxed);
+}
+.font-bold {
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+}
+.font-extrabold {
+  --tw-font-weight: var(--font-weight-extrabold);
+  font-weight: var(--font-weight-extrabold);
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+}
+.tracking-wide {
+  --tw-tracking: var(--tracking-wide);
+  letter-spacing: var(--tracking-wide);
+}
+.tracking-wider {
+  --tw-tracking: var(--tracking-wider);
+  letter-spacing: var(--tracking-wider);
+}
+.text-amber-700 {
+  color: var(--color-amber-700);
+}
+.text-amber-800 {
+  color: var(--color-amber-800);
+}
+.text-amber-900 {
+  color: var(--color-amber-900);
+}
+.text-blue-600 {
+  color: var(--color-blue-600);
+}
+.text-blue-700 {
+  color: var(--color-blue-700);
+}
+.text-blue-800 {
+  color: var(--color-blue-800);
+}
+.text-blue-900 {
+  color: var(--color-blue-900);
+}
+.text-emerald-600 {
+  color: var(--color-emerald-600);
+}
+.text-emerald-700 {
+  color: var(--color-emerald-700);
+}
+.text-emerald-800 {
+  color: var(--color-emerald-800);
+}
+.text-emerald-950 {
+  color: var(--color-emerald-950);
+}
+.text-indigo-400 {
+  color: var(--color-indigo-400);
+}
+.text-indigo-700 {
+  color: var(--color-indigo-700);
+}
+.text-indigo-800 {
+  color: var(--color-indigo-800);
+}
+.text-indigo-900 {
+  color: var(--color-indigo-900);
+}
+.text-rose-800 {
+  color: var(--color-rose-800);
+}
+.text-sky-700 {
+  color: var(--color-sky-700);
+}
+.text-sky-900 {
+  color: var(--color-sky-900);
+}
+.text-slate-500 {
+  color: var(--color-slate-500);
+}
+.text-slate-600 {
+  color: var(--color-slate-600);
+}
+.text-slate-700 {
+  color: var(--color-slate-700);
+}
+.text-slate-800 {
+  color: var(--color-slate-800);
+}
+.text-white {
+  color: var(--color-white);
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.accent-blue-600 {
+  accent-color: var(--color-blue-600);
+}
+.accent-sky-600 {
+  accent-color: var(--color-sky-600);
+}
+.opacity-40 {
+  opacity: 40%;
+}
+.shadow-sm {
+  --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.ring {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.filter {
+  filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+}
+.transition {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.ease-in-out {
+  --tw-ease: var(--ease-in-out);
+  transition-timing-function: var(--ease-in-out);
+}
+.peer-checked\:bg-emerald-500 {
+  &:is(:where(.peer):checked ~ *) {
+    background-color: var(--color-emerald-500);
+  }
+}
+.after\:absolute {
+  &::after {
+    content: var(--tw-content);
+    position: absolute;
+  }
+}
+.after\:top-\[2px\] {
+  &::after {
+    content: var(--tw-content);
+    top: 2px;
+  }
+}
+.after\:left-\[2px\] {
+  &::after {
+    content: var(--tw-content);
+    left: 2px;
+  }
+}
+.after\:h-5 {
+  &::after {
+    content: var(--tw-content);
+    height: calc(var(--spacing) * 5);
+  }
+}
+.after\:w-5 {
+  &::after {
+    content: var(--tw-content);
+    width: calc(var(--spacing) * 5);
+  }
+}
+.after\:rounded-full {
+  &::after {
+    content: var(--tw-content);
+    border-radius: calc(infinity * 1px);
+  }
+}
+.after\:border {
+  &::after {
+    content: var(--tw-content);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+}
+.after\:border-gray-300 {
+  &::after {
+    content: var(--tw-content);
+    border-color: var(--color-gray-300);
+  }
+}
+.after\:bg-white {
+  &::after {
+    content: var(--tw-content);
+    background-color: var(--color-white);
+  }
+}
+.after\:transition-all {
+  &::after {
+    content: var(--tw-content);
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+}
+.peer-checked\:after\:translate-x-full {
+  &:is(:where(.peer):checked ~ *) {
+    &::after {
+      content: var(--tw-content);
+      --tw-translate-x: 100%;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+  }
+}
+.peer-checked\:after\:border-white {
+  &:is(:where(.peer):checked ~ *) {
+    &::after {
+      content: var(--tw-content);
+      border-color: var(--color-white);
+    }
+  }
+}
+.hover\:border-amber-400 {
+  &:hover {
+    @media (hover: hover) {
+      border-color: var(--color-amber-400);
+    }
+  }
+}
+.hover\:border-rose-400 {
+  &:hover {
+    @media (hover: hover) {
+      border-color: var(--color-rose-400);
+    }
+  }
+}
+.hover\:bg-blue-700 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-blue-700);
+    }
+  }
+}
+.hover\:bg-slate-50 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-50);
+    }
+  }
+}
+.hover\:bg-slate-200 {
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-slate-200);
+    }
+  }
+}
+.hover\:text-slate-900 {
+  &:hover {
+    @media (hover: hover) {
+      color: var(--color-slate-900);
+    }
+  }
+}
+.sm\:col-span-1 {
+  @media (width >= 40rem) {
+    grid-column: span 1 / span 1;
+  }
+}
+.sm\:grid-cols-5 {
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.sm\:text-sm {
+  @media (width >= 40rem) {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+}
+.md\:col-span-6 {
+  @media (width >= 48rem) {
+    grid-column: span 6 / span 6;
+  }
+}
+.md\:grid-cols-12 {
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.lg\:col-span-4 {
+  @media (width >= 64rem) {
+    grid-column: span 4 / span 4;
+  }
+}
+.lg\:col-span-8 {
+  @media (width >= 64rem) {
+    grid-column: span 8 / span 8;
+  }
+}
+.lg\:grid-cols-12 {
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-ease: initial;
+      --tw-content: "";
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+    }
+  }
+}
+</style><style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .hidden {
+      display: none !important;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .stage-pill {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .stage-pill.active {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #1e40af;
+      font-weight: 700;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+    }
+    .card-flip {
+      perspective: 1000px;
+    }
+    .card-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .card-flip.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+    canvas {
+      touch-action: manipulation;
+    }
+    .hotspot-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hotspot-btn:hover {
+      transform: scale(1.06);
+    }
+  </style>
+<style>:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#173344;background:#edf3f5;font-size:16px}body{margin:0;background:#edf3f5;color:#173344}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #e8a43b;outline-offset:2px}.shell{max-width:1250px;margin:auto;padding:0 22px}.top{background:linear-gradient(110deg,#112e42,#14566a);color:white;padding:22px 0 14px}.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.brand small,.eyebrow,.intro small{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#237e78}.brand small{color:#8bd6c9}.brand h1{font-size:clamp(1.5rem,3vw,2.35rem);font-weight:850;letter-spacing:-.04em;line-height:1.15;margin:5px 0}.brand p{color:#c2e0e7;font-size:.9rem}.navgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.nav{border:1px solid #ffffff30;background:#ffffff0e;border-radius:12px;padding:10px;text-align:left;color:#e1f0f4;font-weight:700;font-size:.85rem;transition:background .2s}.nav small{font-size:.66rem;color:#8ad5cb;margin-right:3px}.nav span{display:block;font-size:.7rem;font-weight:400;opacity:.8;margin-top:4px}.nav.active{background:#b4e3d4;color:#143b42;border-color:#b4e3d4}.nav.active small{color:#1c665f}.main{padding-top:22px;padding-bottom:32px}.intro{margin-bottom:15px}.intro h2{font-size:1.7rem;line-height:1.25;font-weight:800;margin:4px 0}.intro p,.panel p{margin:.5rem 0;line-height:1.6}.panel{background:white;border:1px solid #d6e2e6;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #17334409}.panel h3{font-size:1.23rem;line-height:1.35;font-weight:800;margin:6px 0 10px}.panel h4{font-size:1.06rem;font-weight:700;margin:14px 0 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:14px 0}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0}.toolbar.between{justify-content:space-between}.toolbar label{display:flex;align-items:center;gap:6px}.panel button,.toolbar button{background:white;color:#174554;border:1px solid #c4d7dc;border-radius:9px;padding:9px 13px;font-size:.9rem;font-weight:650;transition:background .15s,border-color .15s}.top .toolbar button{color:#e5f7f8;background:#ffffff10;border-color:#ffffff50}.panel button:hover:not(:disabled){background:#edf8f5;border-color:#27867a}.panel button.primary,.toolbar button.primary{background:#167b72;border-color:#167b72;color:white}.panel button.primary:hover{background:#11655f;color:white}.panel select{background:white;border:1px solid #c4d7dc;border-radius:8px;padding:7px;max-width:100%;font-size:.9rem}.panel input[type=range]{width:100%;accent-color:#167b72}.toolbar input[type=range]{flex:1;min-width:140px}.art{background:#e6f0ef;border-radius:14px;overflow:hidden;min-width:0}.art svg,#cycleRing svg{display:block;width:100%;height:auto;max-height:340px}.facts{padding:12px 14px;background:#eaf4f1;border-radius:11px;color:#24574f;line-height:1.7;font-size:.92rem;margin:12px 0}.muted{font-size:.82rem;color:#526b78;line-height:1.5}.feedback{padding:12px;border-radius:9px;margin:10px 0;line-height:1.5;font-size:.93rem}.good{background:#e5f4e9;color:#1c6344}.try{background:#fff1d9;color:#82540c}.sequence{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.sequence span{padding:9px;background:#edf5f5;border-radius:8px;min-width:80px;font-size:.85rem}.panel table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem;margin:12px 0}.panel th{background:#eef5f5;color:#2b5964}.panel th,.panel td{padding:10px;border-bottom:1px solid #e1eaec;vertical-align:top}.scroll{overflow:auto}.panel details{padding:10px;border:1px solid #d9e5e6;border-radius:9px;margin:10px 0}.panel summary{cursor:pointer;font-weight:700}.question{padding:10px 0;border-bottom:1px solid #e4ecee;line-height:1.5}.question label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:16px 0}.panel button.matrixcell{min-height:95px;background:#f4f8f8;text-align:left;line-height:1.7}.panel .selected,.panel button.selected{border:2px solid #167b72;background:#daf2eb}.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:14px 0}.clue{min-height:110px;display:flex;flex-direction:column;gap:6px;background:#e7f2f3;border-radius:10px;padding:12px}.clue small{color:#39737d;font-size:.7rem;font-weight:800;letter-spacing:.1em}.clue span{font-size:.86rem;color:#526b78}.clue.locked{background:#f1f3f4;opacity:.75}.suspects{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.suspect{display:grid;gap:6px;border:1px solid #cddde0;border-radius:10px;padding:12px}.suspect span{font-size:.85rem;color:#526b78}.suspect.excluded{opacity:.65;background:#f3f3f3}.suspect.excluded strong{text-decoration:line-through}.wordcard{width:100%;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.panel button.wordcard{background:#e1f2ed;border:1px solid #acd5ca}.wordcard strong{font-size:clamp(1.25rem,3vw,2.1rem);line-height:1.2}.wordcard span{font-size:.8rem;font-weight:400}.answers{display:grid;gap:8px;margin:15px 0}.panel button.answer{display:block;width:100%;text-align:left;padding:12px}.panel button.correct{background:#e0f3e6;border-color:#69a77c;color:#1e6240}.panel button.incorrect{background:#fbe9e5;border-color:#cf8e80;color:#8b3c2e}.panel button.correct:disabled,.panel button.incorrect:disabled{opacity:1}.ringLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.panel .ringLegend button{padding:5px 8px;font-size:.78rem}footer.shell{padding-bottom:24px}.project .shell{max-width:1450px}.project .panel{font-size:1.14rem}.project #fertCanvas{min-height:340px}.project .panel button{font-size:1rem}.project .art svg{max-height:460px}.hidden{display:none!important}@media(max-width:800px){.navgrid{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.suspects{grid-template-columns:1fr 1fr}.shell{padding-left:12px;padding-right:12px}.panel{padding:14px}.top{padding-top:14px}.brand{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><header class="top"><div class="shell"><div class="brand"><div><small>KHĐS5 • SCIENCE EXPLORER / V3</small><h1>Reproduction in Animals</h1><p>Sự sinh sản ở động vật · Interactive Science Lab</p></div><div class="toolbar"><button id="teacher">Chế độ trình chiếu</button><button id="progressBtn">Tiến độ</button></div></div><nav class="navgrid"><button data-tab="lab" class="nav active"><small>01</small> Science Lab<span>Phòng thí nghiệm</span></button><button data-tab="lifecycle" class="nav "><small>02</small> Life Cycle<span>Vòng đời</span></button><button data-tab="classifier" class="nav "><small>03</small> Classification<span>Phân loại</span></button><button data-tab="detective" class="nav "><small>04</small> Detective<span>Thám tử</span></button><button data-tab="vocab" class="nav "><small>05</small> Vocabulary<span>Từ vựng</span></button><button data-tab="quiz" class="nav "><small>06</small> Mastery<span>Luyện tập</span></button></nav></div></header><main class="shell main">    <section id="tab-lab" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Controls & Enquiry -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <h2 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600"></i>
+              <span>1. Chọn chiến lược sinh sản</span>
+            </h2>
+            <div class="grid grid-cols-1 gap-2">
+              <button id="modeExternalBtn" class="mode-card text-left p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-blue-900 text-sm">🐟 External Fertilisation</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">Trong nước</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 bi-text" data-en="Outside female's body, in water (Carp, Frog). Many eggs are released." data-vi="Thụ tinh ngoài trong nước (Cá chép, Ếch). Cá chép đẻ nhiều trứng; không phải tất cả đều sống sót.">
+                  Thụ tinh ngoài trong nước (Cá chép, Ếch). Cá chép đẻ nhiều trứng; không phải tất cả đều sống sót.
+                </p>
+              </button>
+              <button id="modeInternalEggBtn" class="mode-card text-left p-3 rounded-xl border-2 border-slate-200 hover:border-amber-400 bg-white transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800 text-sm">🐔 Internal + Oviparous</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Đẻ trứng</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 bi-text" data-en="Fertilisation inside female, then lays eggs (Chicken, Turtle)." data-vi="Thụ tinh trong cơ thể mẹ, sau đó đẻ trứng (Gà, Rùa).">
+                  Thụ tinh trong cơ thể mẹ, sau đó đẻ trứng (Gà, Rùa).
+                </p>
+              </button>
+              <button id="modeInternalLiveBtn" class="mode-card text-left p-3 rounded-xl border-2 border-slate-200 hover:border-rose-400 bg-white transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800 text-sm">🐇 Internal + Viviparous</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Đẻ con</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 bi-text" data-en="Fertilisation inside female; foetus nourished by mother during gestation (Rabbit, Cow)." data-vi="Thụ tinh trong; thai nhận dinh dưỡng từ mẹ suốt thời kì mang thai (Thỏ, Bò).">
+                  Thụ tinh trong; thai nhận dinh dưỡng từ mẹ suốt thời kì mang thai (Thỏ, Bò).
+                </p>
+              </button>
+            </div>
+            <!-- Cambridge Scientific Enquiry Controls -->
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700">Chế độ quan sát:</span>
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                  <button id="viewMacroBtn" class="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-blue-700 shadow-sm">Toàn cảnh</button>
+                  <button id="viewMicroBtn" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900">Phóng to</button>
+                </div>
+              </div>
+              <!-- External Water Current Slider (Cambridge Enquiry: Why lay so many eggs?) -->
+              <div id="waterCurrentBox" class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                <div class="flex items-center justify-between text-xs font-bold text-sky-900 mb-1">
+                  <span>Dòng nước sau thụ tinh:</span>
+                  <span id="currentLabel" class="text-sky-700">Nước êm</span>
+                </div>
+                <input id="currentSlider" type="range" min="0" max="2" step="1" value="0" class="w-full accent-sky-600 cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-sky-700 mt-0.5">
+                  <span>Ao êm</span>
+                  <span>Dòng chảy nhẹ</span>
+                  <span>Chảy mạnh</span>
+                </div>
+              </div>
+              <!-- Male Presence Toggle -->
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-amber-900">Có tinh trùng (Sperm)?</div>
+                    <div class="text-[11px] text-amber-700">Thí nghiệm trứng chưa thụ tinh</div>
+                  </div>
+                  <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                    <input type="checkbox" id="hasMaleToggle" class="sr-only peer" checked />
+                    <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                  </label>
+                </div>
+                <div id="malePresenceStatus" class="mt-1.5 text-[11px] font-semibold text-emerald-700">
+                  Có tinh trùng: có thể xảy ra thụ tinh.
+                </div>
+              </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="simRunBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Bắt đầu mô phỏng</span>
+              </button>
+              <button id="simResetBtn" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Đặt lại</span>
+              </button>
+            </div>
+          </div>
+          <!-- Key Equation & Live Metrics -->
+          <div class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl p-4 border border-indigo-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-indigo-900 uppercase tracking-wide">Chuỗi phát triển</span>
+              <span id="survivalMetric" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">Hợp tử: 0</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-xs font-bold">
+              <span id="eq-gametes" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800">Sperm + Egg cell</span>
+              <span class="text-indigo-400">→</span>
+              <span id="eq-zygote" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-slate-500">Zygote</span>
+              <span class="text-indigo-400">→</span>
+              <span id="eq-embryo" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-slate-500">Embryo</span>
+              <span id="eq-foetus-arrow" class="text-indigo-400 hidden">→</span>
+              <span id="eq-foetus" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-slate-500 hidden">Foetus</span>
+              <span class="text-indigo-400">→</span>
+              <span id="eq-young" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-slate-500">Larva</span>
+            </div>
+            <p id="labNarration" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/85 p-3 rounded-xl border border-indigo-100">
+              Nhấn <strong>"Bắt đầu mô phỏng"</strong> để quan sát tinh trùng bơi đến gặp tế bào trứng.
+            </p>
+          </div>
+        </div>
+        <!-- Right Canvas + Cambridge Structure Inspector -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="canvasTitle" class="font-bold text-slate-800 text-base">Mô phỏng: Thụ tinh ngoài ở Cá chép (Carp)</h3>
+                <p id="canvasSubtitle" class="text-xs text-slate-500">Chạm vào khung hình hoặc nút "Bắt đầu mô phỏng" để chạy</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold" id="stageBadge">Sẵn sàng</span>
+            </div>
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-sky-50" style="height: clamp(280px, 36vw, 440px);">
+              <canvas id="fertCanvas" class="w-full h-full block cursor-pointer"></canvas>
+            </div>
+            <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap"><label for="timeline" class="text-xs font-bold text-slate-700">Dòng thời gian phát triển <span id="timeLabel">0%</span></label><label class="text-xs font-bold text-slate-700">Tốc độ <select id="speedSelect" class="border rounded-lg bg-white p-1"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+              <input type="range" id="timeline" min="0" max="25" step="0.05" value="0" class="w-full accent-blue-600" aria-label="Dòng thời gian mô phỏng" />
+              <div id="liveCounts" class="text-xs font-semibold text-slate-700"></div>
+              <p class="text-[11px] text-slate-500">Mô hình minh họa, không phải số liệu đo thực tế. Chọn một trứng cá để phóng to; tua thời gian hoặc chọn giai đoạn để quan sát lại.</p>
+            </div>
+            <!-- Interactive Stage Stepper -->
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button class="stage-pill active p-2 rounded-xl border border-slate-200 text-center text-xs" data-step="0">
+                <div class="font-bold">1. Gametes</div>
+                <div class="text-[11px] text-slate-500">Tinh trùng & Trứng</div>
+              </button>
+              <button class="stage-pill p-2 rounded-xl border border-slate-200 text-center text-xs" data-step="1">
+                <div class="font-bold">2. Fertilisation</div>
+                <div class="text-[11px] text-slate-500">Sự thụ tinh</div>
+              </button>
+              <button class="stage-pill p-2 rounded-xl border border-slate-200 text-center text-xs" data-step="2">
+                <div class="font-bold">3. Zygote</div>
+                <div class="text-[11px] text-slate-500">Hợp tử</div>
+              </button>
+              <button class="stage-pill p-2 rounded-xl border border-slate-200 text-center text-xs" data-step="3">
+                <div class="font-bold">4. Embryo</div>
+                <div class="text-[11px] text-slate-500">Phôi phân chia</div>
+              </button>
+              <button class="stage-pill p-2 rounded-xl border border-slate-200 text-center text-xs col-span-2 sm:col-span-1" data-step="4">
+                <div class="font-bold" id="step5Title">5. Larva</div>
+                <div class="text-[11px] text-slate-500" id="step5Sub">Ấu trùng nở</div>
+              </button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-800">Nhiệm vụ khám phá — Predict · Observe · Explain</h3>
+            <p class="text-sm text-slate-600">Dự đoán số con non quan sát được. Chạy mô phỏng, sau đó thay đổi một điều kiện và so sánh kết quả.</p>
+            <label for="prediction" class="text-xs font-bold">Dự đoán của em</label>
+            <select id="prediction" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm"><option value="">Chọn dự đoán trước khi chạy</option><option value="none">Không quan sát thấy con non</option><option value="some">Một số con non quan sát được</option><option value="all">Tất cả trứng trong mô hình cho con non quan sát được</option></select>
+            <p id="predictionFeedback" class="text-xs text-indigo-800 font-semibold" aria-live="polite"></p>
+            <div class="flex items-center justify-between"><h4 class="text-sm font-bold">Nhật ký thí nghiệm</h4><button id="clearRuns" class="text-xs rounded-lg bg-slate-100 p-2">Xóa nhật ký</button></div>
+            <div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead class="bg-slate-100"><tr><th class="p-2">Điều kiện</th><th class="p-2 text-center">Trứng</th><th class="p-2 text-center">Hợp tử</th><th class="p-2 text-center">Con non quan sát</th><th class="p-2 text-center">Ra khỏi vùng</th></tr></thead><tbody id="experimentRows"></tbody></table></div>
+            <p class="text-xs text-slate-600">Giữ nguyên loài và chỉ đổi một yếu tố. Vì sao kết quả thay đổi? Kết quả này có phải tỉ lệ ngoài tự nhiên không?</p>
+          </div>
+          <!-- Cambridge Anatomy & Nutrient Inspector -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i data-lucide="scan-eye" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Soi cấu tạo & Nguồn dinh dưỡng của Phôi </span>
+                </h3>
+                <p class="text-xs text-slate-500">Nhấn vào từng bộ phận để xem phôi lấy chất dinh dưỡng (nutrients) và được bảo vệ như thế nào</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button class="anat-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900" data-anat="chicken_egg">🥚 Trứng Gà</button>
+                <button class="anat-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200" data-anat="frog_egg">🫧 Trứng Ếch</button>
+                <button class="anat-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200" data-anat="mammal_womb">🤰 Thai Động vật có vú</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-6 bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-center" id="anatomySvgBox" style="min-height: 185px;">
+                <!-- Interactive SVG injected by JS -->
+              </div>
+              <div class="md:col-span-6 space-y-2" id="anatomyDetailBox">
+                <!-- Interactive Buttons + Explanation injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="panel"><h3>Explain · Giải thích kết quả</h3><p>Trong lượt có tinh trùng và dòng chảy mạnh, mô hình cho một số trứng đã thụ tinh ra khỏi vùng quan sát. Có thể kết luận những trứng đó đã chết không?</p><div id="labExplain"></div><p class="muted">Đổi một điều kiện mỗi lần. Mô hình không dự đoán tỉ lệ sống sót ngoài tự nhiên.</p></div></section>
+
+<section id="tab-lifecycle" class="tab-panel hidden"><div class="intro"><small>02 / DISCOVER</small><h2>Life Cycle Explorer</h2><p>Quan sát sự phát triển, tua thời gian, tìm điểm giống và khác nhau.</p></div><div class="panel"><div id="species" class="toolbar"></div><div class="two"><div><div id="cycleRing"></div><div class="toolbar"><button id="cyclePlay" class="primary">Chạy vòng đời</button><button id="cycleReset">Về đầu</button><label>Tốc độ <select id="cycleSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><input id="cycleTime" type="range" min="0" max="1000" value="0" aria-label="Tiến độ vòng đời"><p class="muted">Thời gian tương đối, không theo tỉ lệ sinh học thực.</p></div><div><div id="cycleArt" class="art"></div><h3 id="cycleTitle"></h3><p id="cycleDesc"></p><div id="cycleFacts" class="facts"></div></div></div></div><div class="panel"><h3>Compare · So sánh song song</h3><div class="two"><label>Loài A <select id="cmpA"></select></label><label>Loài B <select id="cmpB"></select></label></div><div class="two"><div id="cmpArtA" class="art"></div><div id="cmpArtB" class="art"></div></div><div class="toolbar"><button id="cmpPlay" class="primary">Chạy đồng thời</button><input id="cmpTime" type="range" min="0" max="1000" value="0" aria-label="Tiến độ so sánh"></div><div id="cmpFacts"></div><div id="cmpChallenge"></div></div><div class="panel"><h3>Life Cycle Puzzle · Sắp xếp vòng đời</h3><p>Chọn các giai đoạn theo đúng thứ tự, bắt đầu từ trứng đã thụ tinh hoặc hợp tử.</p><div id="cyclePuzzle"></div></div></section>
+<section id="tab-classifier" class="tab-panel hidden"><div class="intro"><small>03 / CLASSIFY</small><h2>Animal Classification</h2><p>Phân loại theo nơi thụ tinh, cách ra đời và khả năng nuôi con bằng sữa.</p></div><div class="panel"><div class="toolbar"><button id="classPlay" class="primary">Thực hành phân loại</button><button id="classBrowse">Tra cứu 16 loài</button></div><div id="classWork"></div></div></section>
+<section id="tab-detective" class="tab-panel hidden"><div class="intro"><small>04 / INVESTIGATE</small><h2>Science Detective</h2><p>Mở manh mối, loại trừ và kiểm tra bằng chứng.</p></div><div class="panel" id="detectWork"></div><div class="panel"><h3>Science Myth Buster</h3><p>Chọn True / False. Nếu nhận định sai, hãy chọn cách sửa phù hợp.</p><div id="mythWork"></div></div></section>
+<section id="tab-vocab" class="tab-panel hidden"><div class="intro"><small>05 / LANGUAGE</small><h2>Vocabulary Lab</h2><p>20 thuật ngữ khoa học theo nhóm kiến thức.</p></div><div class="panel"><div class="toolbar" id="vModes"></div><div id="vWork"></div></div></section>
+<section id="tab-quiz" class="tab-panel hidden"><div class="intro"><small>06 / APPLY</small><h2>Mastery Challenge</h2><p>Vận dụng kiến thức từ phòng thí nghiệm và các nhiệm vụ khám phá.</p></div><div class="panel"><div id="qControls" class="toolbar"></div><div id="qWork"></div></div></section>
+<section id="progressPanel" class="panel hidden"><h2>Tiến độ học tập trên thiết bị</h2><div id="progressBody"></div><div class="toolbar"><button id="exportProgress">Xuất báo cáo JSON</button><button id="resetProgress">Xóa tiến độ</button><button id="closeProgress">Đóng</button></div></section></main><footer class="shell muted">KHĐS5 · Mô hình giáo dục giản lược, không phải dữ liệu thực nghiệm. Hình minh họa tự vẽ bằng SVG/Canvas.</footer><script>
+    const state = {
+      activeTab: 'lab',
+      bilingual: true,
+      labMode: 'external', // 'external' | 'internal_egg' | 'internal_live'
+      viewMode: 'macro', // 'macro' | 'micro'
+      waterCurrent: 0, // 0, 1, 2
+      hasMale: true,
+      simRunning: false,
+      simStep: 0,
+      simProgress: 0,
+      rafId: null,
+      anatMode: 'chicken_egg',
+      anatPart: 'yolk',
+      lcAnimal: 'carp',
+      lcActiveStage: 0,
+      lcTimer: null,
+      filter: 'all',
+      mysteryIdx: 0,
+      vocabIndex: 0,
+      quizLevel: 'all',
+      quizAnswers: {}
+    };
+    // ---------- TAB 1: continuous, seekable scientific model ----------
+    const $ = id => document.getElementById(id);
+    const canvas = $('fertCanvas'), ctx = canvas.getContext('2d');
+    const END = 25, marks = [0, 4, 8, 11, 23];
+    const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x));
+    const ease = x => {x=clamp(x);return x*x*(3-2*x);};
+    const mix=(a,b,p)=>a+(b-a)*p;
+    let time=0, previous=null, camera=1, eggs=[], runs=[], saved=false, frameId=0, predicted='';
+    let focusEgg=0;
+    let cssW=640, cssH=360, DPR=1;
+    function initLabEntities(){
+      const coords=state.labMode==='external'? [[.48,.35],[.67,.35],[.84,.35],[.48,.68],[.67,.68],[.84,.68]]:[[.60,.52]];
+      focusEgg=0; eggs=coords.map(([x,y],i)=>({x:x*720,y:y*400,i,hit:4.5+(i%3)*.65+(i>=3?.3:0),lost:state.labMode==='external'&&i>=6-state.waterCurrent*2}));
+    }
+    function resizeCanvas(){
+      const r=canvas.parentElement.getBoundingClientRect(); if(!r.width||!r.height)return;
+      cssW=r.width;cssH=r.height;DPR=Math.min(2,window.devicePixelRatio||1);
+      canvas.width=Math.round(cssW*DPR);canvas.height=Math.round(cssH*DPR);drawLabScene();
+    }
+    window.addEventListener('resize',resizeCanvas);
+    function resetLab(){state.simRunning=false;time=0;previous=null;saved=false;predicted='';initLabEntities();$('prediction').disabled=false;$('prediction').value='';$('predictionFeedback').textContent='';updateLabTexts();drawLabScene();}
+    function setLabMode(mode){
+      state.labMode=mode;
+      Object.entries({external:$('modeExternalBtn'),internal_egg:$('modeInternalEggBtn'),internal_live:$('modeInternalLiveBtn')}).forEach(([k,el])=>{
+        el.classList.toggle('border-blue-600',k===mode);el.classList.toggle('bg-blue-50/70',k===mode);el.classList.toggle('border-slate-200',k!==mode);el.classList.toggle('bg-white',k!==mode);el.setAttribute('aria-pressed',k===mode);
+      });
+      $('waterCurrentBox').classList.toggle('hidden',mode!=='external');
+      for(const id of ['eq-foetus','eq-foetus-arrow'])$(id).classList.toggle('hidden',mode!=='internal_live');
+      setAnatomy(mode==='external'?'frog_egg':mode==='internal_egg'?'chicken_egg':'mammal_womb');resetLab();
+    }
+    $('modeExternalBtn').onclick=()=>setLabMode('external');$('modeInternalEggBtn').onclick=()=>setLabMode('internal_egg');$('modeInternalLiveBtn').onclick=()=>setLabMode('internal_live');
+    function setView(v){state.viewMode=v;for(const [id,on] of [['viewMacroBtn',v==='macro'],['viewMicroBtn',v==='micro']]){$(id).className='px-2.5 py-1 rounded-md text-xs font-bold '+(on?'bg-white text-blue-700 shadow-sm':'text-slate-600 hover:text-slate-900');$(id).setAttribute('aria-pressed',on);}updateLabTexts();}
+    $('viewMacroBtn').onclick=()=>setView('macro');$('viewMicroBtn').onclick=()=>setView('micro');
+    $('currentSlider').oninput=e=>{state.waterCurrent=+e.target.value;$('currentLabel').textContent=['Nước êm','Dòng chảy nhẹ','Dòng chảy mạnh'][state.waterCurrent];resetLab();};
+    $('hasMaleToggle').onchange=e=>{state.hasMale=e.target.checked;$('malePresenceStatus').textContent=state.hasMale?'Có tinh trùng: có thể xảy ra thụ tinh.':'Không có tinh trùng: không hình thành hợp tử trong mô hình này.';resetLab();};
+    const isFert=(e,t)=>state.hasMale&&t>=e.hit+.8;
+    const hatched=(e,t)=>isFert(e,t)&&!e.lost&&t>=23;
+    function stats(){return {total:eggs.length, fert:eggs.filter(e=>isFert(e,time)).length, young:eggs.filter(e=>hatched(e,time)).length,lost:eggs.filter(e=>e.lost&&time>=10).length};}
+    function updateLabTexts(){
+      const ext=state.labMode==='external', hen=state.labMode==='internal_egg', live=!ext&&!hen;
+      const title=ext?'Cá chép — Carp':hen?'Gà — Chicken':'Thỏ — Rabbit';
+      $('canvasTitle').textContent=title+' | '+(ext?'External fertilisation':'Internal fertilisation');
+      $('canvasSubtitle').textContent=state.bilingual?'Mô hình sơ đồ, thời gian và kích thước không theo tỉ lệ thực.':'Schematic model; time and size are not to scale.';
+      $('step5Title').textContent='5. '+(ext?'Larva':hen?'Chick':'Kit');$('step5Sub').textContent=ext?'Ấu trùng nở':hen?'Gà con nở':'Thỏ con ra đời';$('eq-young').textContent=ext?'Larva':hen?'Chick':'Kit';
+      const blocked=!state.hasMale&&time>=4;
+      const stage=blocked?1:time<2?0:time<8?1:time<11?2:time<21?3:4;
+      state.simStep=stage;
+      const descriptions=[['Gametes','Tế bào trứng và tinh trùng là các tế bào sinh sản.','Egg and sperm are reproductive cells.'],['Fertilisation','Tinh trùng di chuyển. Khi một tinh trùng kết hợp với tế bào trứng, sự thụ tinh xảy ra.','A sperm cell joins an egg cell during fertilisation.'],['Zygote','Hợp tử được hình thành sau thụ tinh.','A zygote forms after fertilisation.'],[live&&time>=17?'Foetus':'Embryo',live?(time>=17?'Thai phát triển trong tử cung và nhận chất dinh dưỡng từ mẹ.':'Hợp tử phân chia; phôi phát triển trước khi thành thai.'):(hen&&time>=13?'Phôi gà tiếp tục phát triển trong trứng đã đẻ và được ấp.':'Hợp tử phân chia 1 → 2 → 4 → 8 tế bào; phôi tiếp tục phát triển.'),live?'The embryo develops into a foetus and receives nutrients from its mother.':'The zygote divides and the embryo develops inside the egg.'],[ext?'Hatching':hen?'Hatching':'Birth',ext?'Ấu trùng cá nở và bơi ra khỏi trứng.':hen?'Gà con nở khỏi vỏ trứng.':'Thỏ con ra đời và được nuôi bằng sữa mẹ.',ext?'The larva hatches and swims away.':hen?'The chick hatches.':'The kit is born and feeds on milk.']];
+      const d=descriptions[stage];$('stageBadge').textContent=blocked?'Unfertilised':d[0];$('labNarration').textContent=blocked?(state.bilingual?(hen?'Gà mái vẫn có thể đẻ trứng, nhưng trứng chưa thụ tinh không nở thành gà con.':'Không có tinh trùng nên không hình thành hợp tử, không phát triển thành con non.'):'Without sperm, no zygote or offspring forms in this model.'):(state.bilingual?d[1]:d[2]);
+      for(const id of ['eq-gametes','eq-zygote','eq-embryo','eq-foetus','eq-young'])$(id).className='px-2 py-1 rounded-lg border text-xs '+(id===(stage<=1?'eq-gametes':stage===2?'eq-zygote':stage===3?(live&&time>=17?'eq-foetus':'eq-embryo'):'eq-young')?'bg-blue-600 border-blue-700 text-white':'bg-white border-indigo-200 text-slate-500');
+      $('eq-foetus').classList.toggle('hidden',!live);document.querySelectorAll('.stage-pill').forEach(p=>{p.classList.toggle('active',+p.dataset.step===stage);p.disabled=!state.hasMale&&+p.dataset.step>1;p.classList.toggle('opacity-40',p.disabled);});
+      const s=stats();$('survivalMetric').textContent=`Hợp tử: ${s.fert}/${s.total}`;$('liveCounts').textContent=`Trứng ban đầu: ${s.total}   •   Hợp tử: ${s.fert}   •   Con non quan sát: ${s.young}`+(ext?`   •   Trứng ra khỏi vùng quan sát: ${s.lost}`:'');
+      $('timeline').value=time;$('timeLabel').textContent=`${Math.round(time/END*100)}%`;
+      $('simRunBtn').querySelector('span').textContent=state.simRunning?'Tạm dừng':time>=END?'Chạy lại':time>0?'Tiếp tục':'Bắt đầu mô phỏng';
+    }
+    function disk(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+    function ellipse(x,y,rx,ry,fill,stroke,width=1,rot=0){ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),rot,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+    function line(points,color,width=2){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+    function eggPosition(e,t){const p=e.lost?ease((t-7)/3):0;return [e.x+440*p,e.y+22*p+(state.labMode==='external'?3*Math.sin(t*1.5+e.i):0)];}
+    function drawSperm(x,y,a,t,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(a);const pts=[];for(let k=0;k<=20;k++)pts.push([-5-k*1.25,Math.sin(k*.42-t*13)*k*.24]);line(pts,'#c9f8ff',2);ellipse(0,0,6,3.8,'#f0fdff','#4789ac',.7);ctx.restore();}
+    function animal(kind,x,y,r,t){ctx.save();ctx.translate(x,y);ctx.scale(r/36,r/36);
+      if(kind==='external'){
+        const wave=Math.sin(t*9)*9;ctx.beginPath();ctx.moveTo(-12,0);ctx.quadraticCurveTo(-28,wave,-48,wave*.65);ctx.lineTo(-44,wave+9);ctx.quadraticCurveTo(-25,wave+9,-12,7);ctx.fillStyle='#7dd3fc';ctx.fill();ellipse(0,0,17,9,'#c7e8b4','#356b68',1.2);disk(9,-2,2.4,'#143745');
+      }else if(kind==='internal_egg'){
+        ellipse(-5,7,22,17,'#f6c95b','#ad7931');disk(11,-10,14,'#ffe391','#ad7931');ellipse(-9,8,11,7,'#e9ad47');disk(15,-12,2,'#382c26');ctx.beginPath();ctx.moveTo(23,-10);ctx.lineTo(33,-6);ctx.lineTo(23,-3);ctx.fillStyle='#ea8b36';ctx.fill();line([[-8,20],[-9,27],[-15,27]],'#a65c29',2);line([[5,20],[6,27],[13,27]],'#a65c29',2);
+      }else{
+        ellipse(-5,8,24,15,'#d7b2a4','#896b66');disk(16,0,13,'#e5c4b7','#896b66');ellipse(12,-14,6,13,'#d9a99d','#896b66',1,-.45);ellipse(22,-13,5,11,'#e9c0b6','#896b66',1,.25);disk(21,-2,1.6,'#504039');ellipse(-16,18,12,5,'#e5c4b7');disk(-29,6,6,'#ead4c7');
+      }ctx.restore();}
+    function drawEgg(e,t){
+      const [x,y]=eggPosition(e,t),ext=state.labMode==='external',hen=state.labMode==='internal_egg';
+      if(e.lost&&t>=10)return;
+      let r=ext?27:42;const q=state.hasMale?t-e.hit:-99;
+      const dev=ease((t-16)/5),hatch=q>=0?ease((t-21)/2):0;
+      if(hen)r*=1+.65*ease((t-12)/3);if(!ext&&!hen&&q>=0)r*=1+.45*dev;
+      ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-hatch;
+      const g=ctx.createRadialGradient(-r*.3,-r*.35,1,0,0,r);g.addColorStop(0,'#fff8cf');g.addColorStop(.65,'#e9c46a');g.addColorStop(1,'#b48439');
+      const shell=hen?ease((t-12)/3):0;
+      ellipse(0,0,r*mix(1,.78,shell),r*mix(1,1.04,shell),hen&&shell>0?'rgba(255,244,217,'+shell+')':'rgba(255,232,165,.20)','#f9dda0',2+shell);
+      ellipse(0,0,r*mix(.86,.67,shell),r*mix(.86,.91,shell),g,'#c69c4f',1.5);
+      if(q<.8){disk(-r*.10,0,r*.23,'#ad7935','#ffe5a0');if(q>=0){disk(mix(-r*.7,-r*.10,ease(q/.8)),0,r*.11,'#65b9cc');}}
+      else if(t<16){
+        const phase=clamp((t-10)/6)*3, level=Math.min(3,Math.floor(phase)), f=ease(phase-level), n=2**level, next=Math.min(8,n*2);
+        const cellRadius=r*.65/Math.sqrt(n);
+        function pos(k,num){return num===1?[0,0]:[Math.cos(k*Math.PI*2/num-Math.PI/2)*r*.40,Math.sin(k*Math.PI*2/num-Math.PI/2)*r*.40];}
+        for(let k=0;k<next;k++){const a=pos(Math.floor(k/2),n),b=pos(k,next);if(level===3){const p=pos(k,8);disk(p[0],p[1],r*.21,'#eaa768','#9f623d');continue;}const cr=mix(cellRadius,r*.65/Math.sqrt(next),f);disk(mix(a[0],b[0],f),mix(a[1],b[1],f),cr,'#eaa768','#9f623d',1.4);}
+      }else {ctx.save();ctx.globalAlpha=1-dev;for(let k=0;k<8;k++){const a=k*Math.PI/4;disk(Math.cos(a)*r*.36,Math.sin(a)*r*.36,r*.19,'#eaa768','#a46c4c');}ctx.restore();ctx.save();ctx.globalAlpha=dev;animal(state.labMode,0,0,r*.58,t);ctx.restore();}
+      if(q>=0&&q<1.7){ctx.globalAlpha=(1-q/1.7)*.75;ctx.strokeStyle='#fff9d6';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r+7*q,0,Math.PI*2);ctx.stroke();}
+      ctx.restore();
+      if(hatch>0){
+        if(ext||hen){ctx.save();ctx.globalAlpha=1-hatch*.8;for(const sign of [-1,1]){ctx.beginPath();ctx.arc(x+sign*hatch*r*.6,y+r*.12*hatch,r,sign===1?-Math.PI/2:Math.PI/2,sign===1?Math.PI/2:Math.PI*1.5);ctx.strokeStyle=hen?'#f4dfba':'#e2f3ef';ctx.lineWidth=3;ctx.stroke();}ctx.restore();}
+        ctx.save();ctx.globalAlpha=hatch;animal(state.labMode,x+(ext?60:45)*hatch,y+(ext?Math.sin(t*2)*8:-12)*hatch,r*.75,t);ctx.restore();
+      }
+      if(e.i===0&&camera<1.8){ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffffff';ctx.fillText(q<.8?'Egg cell':t<10?'Zygote':t<21?(!ext&&!hen&&t>=17?'Foetus':'Embryo'):ext?'Larva':hen?'Chick':'Kit',x,y-r-13);}
+    }
+    function drawLabScene(){
+      if(!canvas.width)return;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,cssW,cssH);
+      const ext=state.labMode==='external';const bg=ctx.createLinearGradient(0,0,0,cssH);bg.addColorStop(0,ext?'#297c9f':'#875b68');bg.addColorStop(1,ext?'#07354f':'#492f49');ctx.fillStyle=bg;ctx.fillRect(0,0,cssW,cssH);
+      const laid=state.labMode==='internal_egg'?ease((time-12)/3):0;
+      const born=state.labMode==='internal_live'&&state.hasMale?ease((time-21)/2):0;
+      if(laid||born){ctx.save();ctx.globalAlpha=Math.max(laid,born);const warm=ctx.createLinearGradient(0,0,0,cssH);warm.addColorStop(0,'#a38459');warm.addColorStop(1,'#4d4034');ctx.fillStyle=warm;ctx.fillRect(0,0,cssW,cssH);ctx.restore();}
+      const scale=Math.min(cssW/720,cssH/400);ctx.save();ctx.translate(cssW/2,cssH/2);ctx.scale(scale*camera,scale*camera);const focus=eggs[focusEgg]||eggs[0]||{x:360,y:200};const f=clamp((camera-1)/1.4);ctx.translate(-mix(360,focus.x,f),-mix(200,focus.y,f));
+      if(ext){for(let j=0;j<7;j++){const base=30+j*110;for(let k=0;k<3;k++){const pts=[];for(let z=0;z<10;z++)pts.push([base+k*10+Math.sin(z*.45+time*.8+j)*z*1.3,410-z*(7+k*2)]);line(pts,'rgba(89,168,126,.50)',4);}}for(let i=0;i<40;i++){let x=((i*97+time*(5+state.waterCurrent*7))%800)-40,y=((i*53-time*(3+i%4))%440+440)%440-20;disk(x,y,1.3+i%3,'rgba(190,238,246,.24)');}for(let j=0;j<5;j++){const pts=[];for(let i=0;i<15;i++)pts.push([i*57-30,j*85+16+Math.sin(i*.7+time*1.4)*7]);line(pts,'rgba(183,234,241,.12)',2);}}
+      else {ctx.save();ctx.globalAlpha=1-Math.max(laid,born);ellipse(410,200,295,158,'rgba(247,179,180,.14)','#d5a0ad',2);ctx.restore();if(laid||born){ctx.save();ctx.globalAlpha=Math.max(laid,born)*.55;for(let i=0;i<19;i++){let a=i*2.4;line([[260+i*12,286+Math.sin(a)*10],[325+i*8,300+Math.cos(a)*12]],'#d4b27c',3);}ctx.restore();}if(state.labMode==='internal_live'&&time>=16&&state.hasMale){const e=eggs[0],p=ease((time-16)/2);ctx.save();ctx.globalAlpha=p*(1-ease((time-21)/2));ellipse(e.x-112,e.y,14,33,'#dba5a4','#e4b9b2');line([[e.x-99,e.y],[e.x-70,e.y+15],[e.x-35,e.y]],'#e4a1a7',5);for(let i=0;i<3;i++)disk(e.x-100+((time*30+i*24)%65),e.y+7,3,'#fff2ab');ctx.restore();}}
+      if(state.hasMale)eggs.forEach(e=>{for(let j=0;j<3;j++){const [ex,ey]=eggPosition(e,time);const arrival=e.hit+(j? .65+j*.25:0);const p=ease((time-.6-j*.13)/(arrival-.6-j*.13));const destX=ex-(ext?27:42);const destY=ey;const x=mix(55+(e.i%3)*22+j*15,destX,p);const y=mix(70+((e.i*49+j*32)%245),destY,p)+Math.sin(time*4+j)*9*(1-p);const fade=1-ease((time-arrival)/.8);if(fade>0)drawSperm(x,y,Math.atan2(destY-y,destX-x||1),time+j,fade);}});
+      eggs.forEach(e=>drawEgg(e,time));ctx.restore();
+      ctx.fillStyle='rgba(6,25,43,.70)';ctx.fillRect(0,0,cssW,31);ctx.fillStyle='#e7f9ff';ctx.font='600 12px system-ui';ctx.textAlign='left';ctx.fillText(state.viewMode==='micro'?'ZOOM • Trứng '+(focusEgg+1)+(eggs[focusEgg]?.lost&&time>=10?' — đã ra khỏi vùng quan sát':''):'OVERVIEW • '+(ext?'Môi trường nước':time>=13&&state.labMode==='internal_egg'?'Trứng đã đẻ — sơ đồ':time>=23&&state.labMode==='internal_live'&&state.hasMale?'Thỏ con đã ra đời':'Môi trường trong cơ thể mẹ'),12,20);
+      if(!state.hasMale&&time>=4){ctx.fillStyle='#fff2c4';ctx.textAlign='center';ctx.font='bold 14px system-ui';ctx.fillText('Unfertilised • Không hình thành hợp tử',cssW/2,cssH-18);}
+    }
+    function recordRun(){if(saved)return;saved=true;const s=stats(),prediction=predicted,actual=s.young===0?'none':s.young===s.total?'all':'some';$('predictionFeedback').textContent=prediction?(prediction===actual?'Dự đoán phù hợp với kết quả mô hình.':'Kết quả khác dự đoán. Hãy giải thích dựa trên điều kiện vừa chọn.'):'Hãy dự đoán trước khi chạy lần tiếp theo.';runs.push({mode:state.labMode==='external'?'Cá chép':state.labMode==='internal_egg'?'Gà':'Thỏ',condition:(state.labMode==='external'?['Nước êm','Chảy nhẹ','Chảy mạnh'][state.waterCurrent]+'; ':'')+(state.hasMale?'Có tinh trùng':'Không tinh trùng'),...s});renderRuns();saveProgress();}
+    function renderRuns(){$('experimentRows').innerHTML=runs.slice(-8).map((r,i)=>`<tr class="border-t border-slate-200"><td class="p-2">${r.mode} — ${r.condition}</td><td class="p-2 text-center">${r.total}</td><td class="p-2 text-center">${r.fert}</td><td class="p-2 text-center">${r.young}</td><td class="p-2 text-center">${r.lost}</td></tr>`).join('');}
+    function animateLab(now){const dt=previous===null?0:Math.min(.05,(now-previous)/1000);previous=now;const target=state.viewMode==='micro'?2.4:1;const zooming=Math.abs(camera-target)>.005;camera=zooming?mix(camera,target,1-Math.exp(-dt*9)):target;
+      const wasRunning=state.simRunning;
+      if(state.simRunning){time=Math.min(END,time+dt*Number($('speedSelect').value));if(time>=END){state.simRunning=false;recordRun();$('prediction').disabled=false;}updateLabTexts();}
+      if(state.activeTab==='lab'&&(wasRunning||zooming))drawLabScene();frameId=requestAnimationFrame(animateLab);
+    }
+    function startLabSimulation(){if(state.simRunning){state.simRunning=false;}else{if(time>=END){time=0;saved=false;predicted='';$('prediction').disabled=false;$('predictionFeedback').textContent='';}if(time===0){predicted=$('prediction').value;$('prediction').disabled=true;}state.simRunning=true;}updateLabTexts();}
+    $('simRunBtn').onclick=startLabSimulation;canvas.onclick=e=>{if(state.labMode!=='external'){startLabSimulation();return;}const r=canvas.getBoundingClientRect(),scale=Math.min(cssW/720,cssH/400)*camera,f=clamp((camera-1)/1.4),focus=eggs[focusEgg]||eggs[0];const x=(e.clientX-r.left-cssW/2)/scale+mix(360,focus.x,f),y=(e.clientY-r.top-cssH/2)/scale+mix(200,focus.y,f);const hit=eggs.findIndex(a=>{const p=eggPosition(a,time);return !(a.lost&&time>=10)&&Math.hypot(x-p[0],y-p[1])<40});if(hit>=0){focusEgg=hit;setView('micro');drawLabScene();}else startLabSimulation();};$('simResetBtn').onclick=resetLab;
+    $('timeline').oninput=e=>{state.simRunning=false;time=+e.target.value;updateLabTexts();drawLabScene();};
+    document.querySelectorAll('.stage-pill').forEach(p=>p.onclick=()=>{state.simRunning=false;time=marks[+p.dataset.step];updateLabTexts();drawLabScene();});
+    $('clearRuns').onclick=()=>{runs=[];renderRuns();saveProgress();$('predictionFeedback').textContent='';};
+    // ---------- ANATOMY & NUTRIENT INSPECTOR ----------
+    const anatomyData = {
+      chicken_egg: {
+        svg: `<svg viewBox="0 0 240 160" class="w-full max-w-[230px] h-auto">
+          <ellipse cx="120" cy="80" rx="88" ry="62" fill="#fef3c7" stroke="#d97706" stroke-width="5" class="cursor-pointer" onclick="selectAnatPart('shell')"/>
+          <ellipse cx="120" cy="80" rx="76" ry="52" fill="#fffbeb" stroke="#fde68a" stroke-width="2" class="cursor-pointer" onclick="selectAnatPart('albumen')"/>
+          <circle cx="120" cy="82" r="30" fill="#facc15" stroke="#eab308" stroke-width="2" class="cursor-pointer" onclick="selectAnatPart('yolk')"/>
+          <circle cx="112" cy="68" r="8" fill="#ef4444" class="cursor-pointer" onclick="selectAnatPart('embryo')"/>
+          <text x="120" y="152" text-anchor="middle" font-size="11" fill="#64748b" font-weight="bold">Nhấn vào từng lớp của trứng gà</text>
+        </svg>`,
+        parts: {
+          shell: { label: '1. Hard Shell (Vỏ cứng)', desc: 'Bảo vệ phôi khỏi va đập và tránh mất nước trên cạn (khác với trứng ếch mềm).' },
+          albumen: { label: '2. Albumen (Lòng trắng)', desc: 'Cung cấp nước và lớp đệm giảm chấn động cho phôi.' },
+          yolk: { label: '3. Yolk (Lòng đỏ — Nutrients)', desc: 'Nguồn <strong>chất dinh dưỡng (nutrients)</strong> chính nuôi phôi gà phát triển trong trứng.' },
+          embryo: { label: '4. Embryo (Phôi)', desc: 'Phát triển từ hợp tử (zygote) sau khi thụ tinh trong.' }
+        }
+      },
+      frog_egg: {
+        svg: `<svg viewBox="0 0 240 160" class="w-full max-w-[230px] h-auto">
+          <circle cx="120" cy="80" r="56" fill="rgba(186, 230, 253, 0.7)" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 3" class="cursor-pointer" onclick="selectAnatPart('jelly')"/>
+          <circle cx="120" cy="80" r="24" fill="#334155" class="cursor-pointer" onclick="selectAnatPart('embryo')"/>
+          <circle cx="120" cy="88" r="10" fill="#fde047" class="cursor-pointer" onclick="selectAnatPart('yolk')"/>
+          <text x="120" y="152" text-anchor="middle" font-size="11" fill="#64748b" font-weight="bold">Trứng ếch mềm (Soft jelly-like egg)</text>
+        </svg>`,
+        parts: {
+          jelly: { label: '1. Jelly Coat (Lớp thạch mềm)', desc: 'Không có vỏ cứng! Lớp thạch mềm giúp bảo vệ trứng và cho khí thấm qua.' },
+          yolk: { label: '2. Nutrients (Chất dinh dưỡng)', desc: 'Nuôi phôi nòng nọc trước khi nở thành ấu trùng (larva).' },
+          embryo: { label: '3. Embryo (Phôi)', desc: 'Sẽ nở thành nòng nọc (tadpole / larva) sống dưới nước.' }
+        }
+      },
+      mammal_womb: {
+        svg: `<svg viewBox="0 0 240 160" class="w-full max-w-[230px] h-auto">
+          <ellipse cx="120" cy="78" rx="82" ry="56" fill="#ffe4e6" stroke="#e11d48" stroke-width="4" class="cursor-pointer" onclick="selectAnatPart('uterus')"/>
+          <ellipse cx="66" cy="78" rx="14" ry="28" fill="#be123c" class="cursor-pointer" onclick="selectAnatPart('placenta')"/>
+          <path d="M 78 78 Q 105 95 122 80" stroke="#fb7185" stroke-width="5" fill="none"/>
+          <circle cx="138" cy="78" r="26" fill="#fda4af" stroke="#f43f5e" stroke-width="2" class="cursor-pointer" onclick="selectAnatPart('foetus')"/>
+          <text x="120" y="152" text-anchor="middle" font-size="11" fill="#64748b" font-weight="bold">Thai nhi trong thời kì mang thai (Gestation)</text>
+        </svg>`,
+        parts: {
+          uterus: { label: '1. Mother’s Body (Cơ thể mẹ)', desc: 'Bảo vệ thai nhi an toàn suốt thời kì mang thai (gestation / pregnancy).' },
+          placenta: { label: '2. Placenta (Nhau thai)', desc: 'Truyền <strong>chất dinh dưỡng (nutrients)</strong> và oxy từ mẹ sang thai.' },
+          foetus: { label: '3. Foetus (Thai)', desc: 'Phôi (embryo) phát triển thành thai (foetus) trước khi được sinh ra.' }
+        }
+      }
+    };
+    function setAnatomy(mode) {
+      state.anatMode = mode;
+      const keys = Object.keys(anatomyData[mode].parts);
+      state.anatPart = keys[0];
+      document.querySelectorAll('.anat-tab').forEach(btn => {
+        const active = btn.dataset.anat === mode;
+        btn.className = active
+          ? 'anat-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300'
+          : 'anat-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      renderAnatomy();
+    }
+    window.selectAnatPart = function(part) {
+      state.anatPart = part;
+      renderAnatomy();
+    };
+    function renderAnatomy() {
+      const data = anatomyData[state.anatMode];
+      document.getElementById('anatomySvgBox').innerHTML = data.svg;
+      const detailBox = document.getElementById('anatomyDetailBox');
+      detailBox.innerHTML = Object.entries(data.parts).map(([k, val]) => {
+        const active = k === state.anatPart;
+        return `
+          <button onclick="selectAnatPart('${k}')" class="w-full text-left p-2.5 rounded-xl border text-xs transition ${active ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+            <div class="font-bold">${val.label}</div>
+            ${active ? `<div class="mt-1 text-emerald-800 leading-relaxed">${val.desc}</div>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+    document.querySelectorAll('.anat-tab').forEach(btn => {
+      btn.addEventListener('click', () => setAnatomy(btn.dataset.anat));
+    });
+    const vocabList = [
+      { en: 'reproduction', pos: 'n.', vi: 'sự sinh sản', hint: 'Animals reproduce to continue their species.' },
+      { en: 'oviparity', pos: 'n.', vi: 'hình thức đẻ trứng', hint: 'Young develop in eggs and hatch.' },
+      { en: 'viviparity', pos: 'n.', vi: 'hình thức đẻ con', hint: 'Young develop inside the mother and are born alive.' },
+      { en: 'oviparous', pos: 'adj.', vi: 'đẻ trứng', hint: 'Chickens, carp, frogs, turtles.' },
+      { en: 'viviparous', pos: 'adj.', vi: 'đẻ con', hint: 'Cows, rabbits, elephants.' },
+      { en: 'offspring', pos: 'n.', vi: 'con non; thế hệ con', hint: 'Young produced by parents.' },
+      { en: 'sperm', pos: 'n.', vi: 'tinh trùng', hint: 'Male reproductive cell.' },
+      { en: 'egg cell', pos: 'n. phr.', vi: 'tế bào trứng', hint: 'Female reproductive cell.' },
+      { en: 'fertilisation', pos: 'n.', vi: 'sự thụ tinh', hint: 'Sperm joins egg cell.' },
+      { en: 'zygote', pos: 'n.', vi: 'hợp tử', hint: 'Formed right after fertilisation.' },
+      { en: 'embryo', pos: 'n.', vi: 'phôi', hint: 'Develops from a zygote.' },
+      { en: 'foetus', pos: 'n.', vi: 'thai', hint: 'Embryo grows into a foetus in mammals.' },
+      { en: 'external fertilisation', pos: 'n. phr.', vi: 'sự thụ tinh ngoài', hint: 'Outside female body, often in water.' },
+      { en: 'internal fertilisation', pos: 'n. phr.', vi: 'sự thụ tinh trong', hint: 'Inside female body.' },
+      { en: 'hatch', pos: 'v.', vi: 'nở từ trứng', hint: 'Chicks hatch from eggs.' },
+      { en: 'larva', pos: 'n.', vi: 'ấu trùng', hint: 'Young form hatched from carp/frog eggs.' },
+      { en: 'gestation', pos: 'n.', vi: 'thời kì mang thai', hint: 'Pregnancy period inside the mother.' },
+      { en: 'nutrient', pos: 'n.', vi: 'chất dinh dưỡng', hint: 'Food needed for the embryo to grow.' },
+      { en: 'mammal', pos: 'n.', vi: 'động vật có vú', hint: 'Feeds young with milk.' },
+      { en: 'unfertilised', pos: 'adj.', vi: 'chưa được thụ tinh', hint: 'No zygote is formed.' }
+    ];
+    const quizQuestions = [
+      { id: 1, level: 'M1', q: 'What is formed when a sperm cell joins an egg cell?', opts: ['A. A zygote.', 'B. An embryo.', 'C. A foetus.', 'D. A larva.'], ans: 0, exp: 'Sperm + Egg cell → Zygote (hợp tử).' },
+      { id: 2, level: 'M1', q: 'What is the period during which a young rabbit develops inside its mother’s body called?', opts: ['A. Hatching.', 'B. Gestation.', 'C. Fertilisation.', 'D. Germination.'], ans: 1, exp: 'Gestation (pregnancy) = thời kì mang thai.' },
+      { id: 3, level: 'M2', q: 'Carp and chickens are both oviparous animals. How are they different?', opts: ['A. Carp lay eggs, chickens give birth.', 'B. Both have external fertilisation.', 'C. Carp have external fertilisation, while chickens have internal fertilisation.', 'D. Carp have internal, chickens have external.'], ans: 2, exp: 'Cá chép thụ tinh ngoài trong nước; Gà thụ tinh trong rồi đẻ trứng.' },
+      { id: 4, level: 'M2', q: 'Which diagram shows the correct order of development in a cow?', opts: ['A. Embryo → Zygote → Foetus → Calf.', 'B. Zygote → Embryo → Foetus → Calf.', 'C. Zygote → Foetus → Embryo → Calf.', 'D. Zygote → Embryo → Calf → Foetus.'], ans: 1, exp: 'Ở động vật có vú đẻ con: Zygote → Embryo → Foetus → Calf.' },
+      { id: 5, level: 'M2', q: 'Where do the developing embryos of chickens and cows get their nutrients?', opts: ['A. Chicken: Water | Cow: Egg', 'B. Chicken: Mother | Cow: Egg', 'C. Chicken: Egg | Cow: Air', 'D. Chicken: Egg | Cow: Mother'], ans: 3, exp: 'Phôi gà lấy dinh dưỡng từ trứng; phôi bò lấy từ cơ thể mẹ.' },
+      { id: 6, level: 'M3', q: 'A farmer finds an unfertilised egg. Why will this egg not develop into a chick?', opts: ['A. It has a hard shell.', 'B. It contains nutrients.', 'C. No zygote has been formed.', 'D. It develops outside the hen.'], ans: 2, exp: 'Trứng chưa thụ tinh thì không có hợp tử (No zygote has been formed).' },
+      { id: 7, level: 'M3', q: 'What do Carp (Zygote → Embryo → Larva) and Rabbit (Zygote → Embryo → Foetus → Kit) have in common?', opts: ['A. Both give birth.', 'B. Both have zygote and embryo stages.', 'C. Both have external fertilisation.', 'D. Both hatch from eggs.'], ans: 1, exp: 'Cả hai đều trải qua giai đoạn Hợp tử (Zygote) và Phôi (Embryo).' },
+      { id: 8, level: 'M4', q: 'An animal has internal fertilisation, embryo develops in an egg outside, mother feeds young with milk. Which statements are correct? (1) Oviparous, (2) External fert., (3) Mammal, (4) Develops inside mother.', opts: ['A. (1) and (2).', 'B. (2) and (4).', 'C. (1) and (3).', 'D. (3) and (4).'], ans: 2, exp: 'Đẻ trứng = Oviparous (1) và nuôi con bằng sữa = Mammal (3).' }
+    ];
+
+const progress={runs:[],cycles:[],class:{},detect:{},myth:{},words:{},vPractice:{},quiz:{},puzzles:{}};
+try{Object.assign(progress,JSON.parse(localStorage.getItem('khds5-v3')||'{}'));}catch(e){}
+runs=Array.isArray(progress.runs)?progress.runs:[];
+function saveProgress(){progress.runs=runs;try{localStorage.setItem('khds5-v3',JSON.stringify(progress));}catch(e){}}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const btn=(t,fn,cl='')=>`<button class="${cl}" onclick="${fn}">${t}</button>`;
+const note=(t,ok)=>`<div class="feedback ${ok?'good':'try'}" role="status">${t}</div>`;
+const speciesData={
+carp:{en:'Carp',vi:'Cá chép',fert:0,birth:0,milk:0,nut:'Trứng',st:[['Fertilised egg','Trứng đã thụ tinh','Hợp tử hình thành sau thụ tinh ngoài.'],['Embryo','Phôi','Phôi sử dụng chất dinh dưỡng trong trứng.'],['Larva','Ấu trùng','Ấu trùng nở và bơi trong nước.'],['Juvenile fish','Cá non','Cá lớn dần và tìm thức ăn.'],['Adult carp','Cá trưởng thành','Cá trưởng thành có thể sinh sản, bắt đầu vòng đời mới.']]},
+chicken:{en:'Chicken',vi:'Gà',fert:1,birth:0,milk:0,nut:'Trứng',st:[['Fertilised egg','Trứng đã thụ tinh','Sự thụ tinh xảy ra trong cơ thể gà mái trước khi trứng được đẻ.'],['Embryo','Phôi','Phôi phát triển trong trứng được ấp, nhận dinh dưỡng từ lòng đỏ.'],['Chick','Gà con','Gà con nở sau khoảng 21 ngày ấp trong điều kiện thích hợp.'],['Young chicken','Gà non','Gà con lớn dần, mọc lông.'],['Adult chicken','Gà trưởng thành','Gà trưởng thành có thể sinh sản.']]},
+frog:{en:'Frog',vi:'Ếch',fert:0,birth:0,milk:0,nut:'Trứng',st:[['Fertilised eggs','Trứng đã thụ tinh','Ở loài ếch minh họa, trứng được thụ tinh trong nước.'],['Tadpole','Nòng nọc','Nòng nọc nở từ trứng, có đuôi và sống dưới nước.'],['Tadpole with legs','Nòng nọc mọc chân','Chân sau rồi chân trước phát triển.'],['Froglet','Ếch con','Đuôi ngắn dần, cơ thể giống ếch hơn.'],['Adult frog','Ếch trưởng thành','Ếch trưởng thành có thể sinh sản.']]},
+rabbit:{en:'Rabbit',vi:'Thỏ',fert:1,birth:1,milk:1,nut:'Cơ thể mẹ',st:[['Zygote','Hợp tử','Hợp tử hình thành sau thụ tinh trong.'],['Embryo','Phôi','Hợp tử phân chia và phôi phát triển.'],['Foetus','Thai','Thai lớn dần trong tử cung, nhận dinh dưỡng từ mẹ qua nhau thai.'],['Kit','Thỏ con','Thỏ con ra đời và được nuôi bằng sữa mẹ.'],['Young rabbit','Thỏ non','Thỏ con lớn dần, phát triển lông.'],['Adult rabbit','Thỏ trưởng thành','Thỏ trưởng thành có thể sinh sản.']]},
+platypus:{en:'Platypus',vi:'Thú mỏ vịt',fert:1,birth:0,milk:1,nut:'Trứng',st:[['Fertilised egg','Trứng đã thụ tinh','Thụ tinh trong, trứng được đẻ ra sau đó.'],['Embryo','Phôi','Phôi tiếp tục phát triển trong trứng.'],['Hatchling','Con mới nở','Con non nở từ trứng và được mẹ nuôi bằng sữa.'],['Juvenile','Con non','Con non lớn lên, học tìm thức ăn.'],['Adult platypus','Thú mỏ vịt trưởng thành','Con trưởng thành có thể sinh sản.']]}};
+const keys=Object.keys(speciesData), name=k=>speciesData[k].en+' — '+speciesData[k].vi;
+const oval=(x,y,rx,ry,c,s='none')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${s}" stroke-width="1.5"/>`;
+const circ=(x,y,r,c,s='none')=>oval(x,y,r,r,c,s);
+const path=(d,c,s='none',w=2)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function creature(k,g=1,t=0){const w=Math.sin(t*9)*5;let a='';if(k==='carp'){a=path(`M-34 0 Q-53 ${-21+w} -69 ${-26+w} L-63 ${23+w} Q-48 ${18+w} -34 0`,'#bf8a48','#80552c')+oval(0,0,42,20,'#d9b46c','#80552c')+path('M-20 -15 Q-5 -40 12 -17','#bb8a48')+path('M-6 12 L-18 34 L13 16','#bf8a48')+oval(11,8,12,6,'#f1d28f')+circ(27,-5,4,'#263f40');for(let i=0;i<5;i++)a+=path(`M${-25+i*9} -10 q12 10 0 20`,'none','#a17a43',1);}
+else if(k==='frog'){let legs=clamp((g-.24)/.42),tail=1-clamp((g-.5)/.4);a=path(`M-16 0 Q${-45*tail} ${-25+w} ${-78*tail} ${w} Q${-45*tail} ${9+w} -16 9`,'#789e65');if(legs>0){a+=`<g opacity="${legs}">`+path('M-12 5 L-30 22 L-48 17 M12 5 L30 22 L48 17','none','#4b834c',8)+path('M-4 4 L-14 20 M9 3 L22 17','none','#8ab85e',5)+'</g>';}a+=oval(0,0,18+14*legs,12+9*legs,'#76a65b','#416c40')+oval(10,-5,17+5*legs,12,'#90bb67')+circ(21,-10,3+3*legs,'#e9dd84')+circ(22,-10,2,'#253b32');if(legs>.5)a+=circ(0,-14,6,'#e9dd84')+circ(0,-14,2,'#253b32');}
+else if(k==='chicken'){a=oval(-8,9,32,23,g>.85?'#c88f55':'#f4ca59','#a7793b')+oval(-17,9,18,12,g>.85?'#ad6c3d':'#e9b143')+path('M-34 0 L-54 -19 L-49 11 Z','#b17b3e')+circ(19,-15,17,g>.85?'#dca46f':'#ffe398','#a7793b')+path('M35 -17 L50 -11 L35 -6 Z','#e58b36')+circ(24,-19,3,'#40312c')+path('M-13 29 L-15 40 L-25 42 M6 29 L8 40 L18 42','none','#bd8137',3);if(g>.85)a+=path('M8 -29 Q6 -44 15 -36 Q20 -47 24 -34 Q33 -40 31 -27','#bd4745');}
+else if(k==='rabbit'){a=oval(-13,10,35,22,'#c2a398','#816b65')+circ(24,-2,19,'#d8bdb0','#816b65')+oval(17,-24,7,24,'#c8a69b','#816b65')+oval(31,-25,7,23,'#d4b5aa','#816b65')+oval(18,-25,3,15,'#d78f94')+circ(31,-4,3,'#443a35')+oval(-23,29,18,6,'#b99a91')+oval(22,20,13,5,'#b99a91')+circ(-48,4,9,'#e4cfc5');}
+else {a=path('M-34 0 Q-64 -28 -77 -6 Q-72 13 -39 14','#936745','#614b37')+oval(-3,4,43,20,'#8b6a4e','#614b37')+oval(32,-4,21,15,'#9f7c5b')+oval(51,2,22,8,'#587275','#3b5658')+circ(39,-9,3,'#241f1b')+oval(-19,21,13,6,'#685945')+oval(24,17,13,6,'#685945');}return a;}
+function stageArt(k,p,t=0){let d=speciesData[k],n=d.st.length-1,z=clamp(p)*n,i=Math.min(n,Math.floor(z+.0001)),f=z-i;let water=['carp','frog'].includes(k),early=k==='rabbit'?z<2.7:z<1.9,egg=early?1-ease((z-(k==='rabbit'?2:1))):0; if(k==='frog')egg=1-ease(z);let growth=k==='frog'?clamp((z-.7)/3.3):clamp((z-(k==='rabbit'?2:1.3))/(n-(k==='rabbit'?2:1.3)));let a=`<svg viewBox="0 0 360 220" role="img" aria-label="${d.en}: ${d.st[i][0]}"><rect width="360" height="220" rx="16" fill="${water?'#d8f0f3':'#f5e8d7'}"/>`;if(water){for(let j=0;j<7;j++)a+=path(`M${j*57} 220 Q${j*57+10} 170 ${j*57-5+Math.sin(t+j)*8} 150`,'none','#8cbf9e',5);for(let j=0;j<8;j++)a+=circ((j*53+t*9)%360,28+j%3*32,3,'#b5dfe3');}else a+=path('M0 181 Q180 158 360 181 V220 H0Z','#e5d2a9');
+if(egg>0.01){a+=`<g opacity="${egg}">`;if(k==='rabbit'){a+=oval(180,107,92,72,'#f0cbd3','#c58e9b')+oval(180,107,76,57,'#f9e0e4','#d0a1aa');if(z>1){a+=oval(118,107,12,28,'#c57d8c')+path('M130 107 Q146 120 163 107','none','#b97385',4);}}else if(k!=='frog')a+=oval(180,107,k==='chicken'?47:52,k==='chicken'?64:52,'#fff0c0','#b48d52');let cell=clamp(z);if(z<.65&&k!=='frog'){for(let c=0;c<Math.pow(2,Math.min(3,Math.floor(z*5)));c++){const count=Math.pow(2,Math.min(3,Math.floor(z*5))),angle=c*2*Math.PI/count;a+=circ(180+(count===1?0:24*Math.cos(angle)),107+(count===1?0:24*Math.sin(angle)),20/Math.sqrt(count),'#dc9e6a','#a26d46');}}else if(k==='frog'&&z<.5){for(let j=0;j<5;j++){const x=151+j%3*28,y=91+Math.floor(j/3)*28;a+=circ(x,y,18,'#badfd6','#7fb8ab')+circ(x,y,8,'#527b54');}}else a+=`<g transform="translate(180 107) scale(${.35+.2*cell})">${creature(k,Math.max(.1,growth),t)}</g>`;a+='</g>';}
+const visible=1-egg;if(visible>.01){const size=.48+growth*.72;a+=`<g opacity="${visible}" transform="translate(${180+Math.sin(t*1.3)*4} ${119+Math.sin(t*2)*3}) scale(${size})">${creature(k,growth,t)}</g>`;}return a+`<text x="16" y="23" font-size="11" fill="#34515b" font-weight="700">${d.en.toUpperCase()} · ${Math.round(p*100)}%</text><text x="180" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#34515b">${d.st[i][0]}</text></svg>`;}
+let cycleKey='frog',cycleP=0,cycleRunning=false,cmpP=0,cmpRunning=false,lastCycle=0,puzzle=[],puzzleOrder=[];
+function renderRing(){const d=speciesData[cycleKey],n=d.st.length,active=Math.min(n-1,Math.floor(cycleP*(n-1)+.0001));let a='<svg viewBox="0 0 400 320" role="group" aria-label="Vòng đời khép kín"><defs><marker id="ca" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#93a9ae"/></marker></defs>';const pts=d.st.map((_,i)=>[200+113*Math.sin(i*2*Math.PI/n),155-112*Math.cos(i*2*Math.PI/n)]);pts.forEach(([x,y],i)=>{const [u,v]=pts[(i+1)%n],dx=u-x,dy=v-y,len=Math.hypot(dx,dy);a+=`<path d="M${x+dx*39/len} ${y+dy*39/len} L${u-dx*42/len} ${v-dy*42/len}" stroke="#93a9ae" stroke-width="2" marker-end="url(#ca)"/>`;});pts.forEach(([x,y],i)=>{a+=`<g role="button" tabindex="0" aria-label="${esc(d.st[i][0])}" onclick="cycleSeek(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleSeek(${i})}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="32" fill="${i===active?'#d0eee7':'#fff'}" stroke="${i===active?'#17836d':'#c4d3d9'}" stroke-width="${i===active?3:1.5}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="18" font-weight="bold" fill="#1b5b58">${i+1}</text></g>`;});a+=`<text x="200" y="150" text-anchor="middle" font-size="17" font-weight="bold" fill="#175f60">${d.en}</text><text x="200" y="170" text-anchor="middle" font-size="11" fill="#526773">Life cycle ↻</text></svg>`;$('cycleRing').innerHTML=a+'<div class="ringLegend">'+d.st.map((st,i)=>`<button class="${i===active?'primary':''}" onclick="cycleSeek(${i})">${i+1}. ${st[0]}</button>`).join('')+'</div>';}
+function renderCycle(t=0,ring=true){const d=speciesData[cycleKey],i=Math.min(d.st.length-1,Math.floor(cycleP*(d.st.length-1)+.0001));$('cycleArt').innerHTML=stageArt(cycleKey,cycleP,t);$('cycleTitle').textContent=d.st[i][0]+' — '+d.st[i][1];$('cycleDesc').textContent=d.st[i][2];$('cycleTime').value=cycleP*1000;if(ring)renderRing();$('cyclePlay').textContent=cycleRunning?'Tạm dừng':cycleP>=1?'Chạy lại':'Chạy vòng đời';}
+function cycleSeek(i){cycleRunning=false;cycleP=i/(speciesData[cycleKey].st.length-1);renderCycle();}
+function selectSpecies(k){cycleKey=k;cycleP=0;cycleRunning=false; $('species').innerHTML=keys.map(a=>btn(name(a),`selectSpecies('${a}')`,a===k?'primary':'')).join('');const d=speciesData[k];$('cycleFacts').innerHTML=`<strong>${d.fert?'Internal':'External'} fertilisation · ${d.birth?'Viviparous':'Oviparous'}</strong><br>Dinh dưỡng của phôi: ${d.nut} · Nuôi con bằng sữa: ${d.milk?'Có':'Không'}`;renderCycle();puzzle=[];puzzleOrder=shuffle(d.st.map((_,i)=>i));renderPuzzle();}
+$('cyclePlay').onclick=()=>{if(!cycleRunning&&cycleP>=1)cycleP=0;cycleRunning=!cycleRunning;renderCycle();};$('cycleReset').onclick=()=>cycleSeek(0);$('cycleTime').oninput=e=>{cycleRunning=false;cycleP=e.target.value/1000;renderCycle();};
+function renderPuzzle(){const d=speciesData[cycleKey];$('cyclePuzzle').innerHTML=`<div class="toolbar">${puzzleOrder.map(i=>`<button ${puzzle.includes(i)?'disabled':''} onclick="puzzlePick(${i})">${d.st[i][0]}</button>`).join('')}</div><div class="sequence">${d.st.map((_,i)=>`<span>${i+1}. ${puzzle[i]===undefined?'…':d.st[puzzle[i]][0]}</span>`).join('')}</div><div class="toolbar">${btn('Hoàn tác','puzzle.pop();renderPuzzle()')}${btn('Làm lại','puzzle=[];renderPuzzle()')}${btn('Kiểm tra','checkPuzzle()','primary')}</div><div id="puzzleFb"></div>`;}
+function puzzlePick(i){if(!puzzle.includes(i))puzzle.push(i);renderPuzzle();}function checkPuzzle(){if(puzzle.length!==speciesData[cycleKey].st.length){$('puzzleFb').innerHTML=note('Chọn đủ các giai đoạn.',false);return;}const ok=puzzle.every((v,i)=>v===i);$('puzzleFb').innerHTML=note(ok?'Chính xác! Vòng đời tiếp tục khi con trưởng thành sinh sản.':'Chưa đúng. Xác định giai đoạn đầu và giai đoạn trưởng thành rồi thử lại.',ok);if(ok){progress.puzzles[cycleKey]=true;saveProgress();}}
+for(const id of ['cmpA','cmpB'])$(id).innerHTML=keys.map(k=>`<option value="${k}">${name(k)}</option>`).join('');$('cmpB').value='chicken';
+function renderCmp(t=0){for(const x of ['A','B'])$('cmpArt'+x).innerHTML=stageArt($('cmp'+x).value,cmpP,t);$('cmpTime').value=cmpP*1000;$('cmpPlay').textContent=cmpRunning?'Tạm dừng':'Chạy đồng thời';}
+const traits=[['Nơi thụ tinh','fert'],['Cách sinh sản','birth'],['Nguồn dinh dưỡng của phôi','nut'],['Nuôi con bằng sữa','milk']];let cmpAnswers={};
+function cmpSetup(){cmpRunning=false;cmpP=0;cmpAnswers={};renderCmp();const a=speciesData[$('cmpA').value],b=speciesData[$('cmpB').value];$('cmpFacts').innerHTML='<details><summary>Mở bảng tra cứu</summary><table><thead><tr><th>Tiêu chí</th><th>'+a.en+'</th><th>'+b.en+'</th></tr></thead><tbody>'+traits.map(([l,k])=>`<tr><td>${l}</td><td>${traitText(k,a[k])}</td><td>${traitText(k,b[k])}</td></tr>`).join('')+'</tbody></table></details>';$('cmpChallenge').innerHTML='<h4>Challenge · Giống hay khác?</h4>'+traits.map(([l,k])=>`<div class="question"><label>${l} <select id="cmpQ${k}"><option value="">Chọn</option><option value="same">Giống nhau</option><option value="diff">Khác nhau</option></select></label></div>`).join('')+btn('Kiểm tra so sánh','checkCmp()','primary')+'<div id="cmpFb"></div>';}
+function traitText(k,v){return k==='fert'?(v?'Internal — Trong':'External — Ngoài'):k==='birth'?(v?'Viviparous — Đẻ con':'Oviparous — Đẻ trứng'):k==='milk'?(v?'Yes — Có':'No — Không'):v;}
+function checkCmp(){const a=speciesData[$('cmpA').value],b=speciesData[$('cmpB').value];if(traits.some(([_,k])=>!$('cmpQ'+k).value)){$('cmpFb').innerHTML=note('Hãy chọn đủ 4 tiêu chí.',false);return;}const n=traits.filter(([_,k])=>$('cmpQ'+k).value===(a[k]===b[k]?'same':'diff')).length;$('cmpFb').innerHTML=note(`${n}/4 đúng. ${traits.map(([l,k])=>`${l}: ${traitText(k,a[k])} / ${traitText(k,b[k])}`).join(' · ')}`,n===4);}
+$('cmpA').onchange=$('cmpB').onchange=cmpSetup;$('cmpPlay').onclick=()=>{if(!cmpRunning&&cmpP>=1)cmpP=0;cmpRunning=!cmpRunning;renderCmp();};$('cmpTime').oninput=e=>{cmpRunning=false;cmpP=e.target.value/1000;renderCmp();};
+function cycleTick(t){const dt=lastCycle?Math.min(.08,(t-lastCycle)/1000):0;lastCycle=t;if(state.activeTab==='lifecycle'){if(cycleRunning){const prev=Math.floor(cycleP*(speciesData[cycleKey].st.length-1));cycleP=Math.min(1,cycleP+dt/18*+$('cycleSpeed').value);if(cycleP>=1){cycleRunning=false;if(!progress.cycles.includes(cycleKey)){progress.cycles.push(cycleKey);saveProgress();}}renderCycle(t/1000,prev!==Math.floor(cycleP*(speciesData[cycleKey].st.length-1)));}if(cmpRunning){cmpP=Math.min(1,cmpP+dt/18);if(cmpP>=1)cmpRunning=false;renderCmp(t/1000);}}requestAnimationFrame(cycleTick);}
+const animals=keys.map(k=>({...speciesData[k],key:k})).concat([
+['Duck','Vịt',1,0,0],['Turtle','Rùa',1,0,0],['Butterfly','Bướm',1,0,0],['Cow','Bò',1,1,1],['Elephant','Voi',1,1,1],['Salmon','Cá hồi',0,0,0],['Toad','Cóc',0,0,0],['Crocodile','Cá sấu',1,0,0],['Penguin','Chim cánh cụt',1,0,0],['Dolphin','Cá heo',1,1,1],['Echidna','Thú lông nhím',1,0,1]].map(([en,vi,fert,birth,milk])=>({en,vi,fert,birth,milk,key:en.toLowerCase()})));
+let classQueue=shuffle(animals.map(a=>a.key)),classAt=0,classMode='play',classResult='';
+function renderClass(){const a=animals.find(a=>a.key===classQueue[classAt]);if(classMode==='browse'){$('classWork').innerHTML='<div class="toolbar">'+[['fert','Nơi thụ tinh'],['birth','Cách sinh sản'],['milk','Nuôi bằng sữa']].map(([k,l])=>`<label>${l} <select id="filter${k}" onchange="classFilter()"><option value="all">Tất cả</option><option value="0">${traitText(k,0)}</option><option value="1">${traitText(k,1)}</option></select></label>`).join('')+'</div><div id="classTable"></div>';classFilter();return;}$('classWork').innerHTML=`<p class="eyebrow">${classAt+1} / ${animals.length} · ${Object.values(progress.class).filter(Boolean).length} loài đã phân loại đúng</p><h3>${a.en} — ${a.vi}</h3><p>Chọn vị trí của loài trong ma trận, sau đó xác định có nuôi con bằng sữa hay không.</p><div class="matrix">${[0,1].map(f=>[0,1].map(b=>`<button class="matrixcell" data-f="${f}" data-b="${b}" onclick="classGroup(${f},${b},this)">${traitText('fert',f)}<br>${traitText('birth',b)}</button>`).join('')).join('')}</div><label>Nuôi con bằng sữa <select id="classMilk"><option value="">Chọn</option><option value="0">No — Không</option><option value="1">Yes — Có</option></select></label><div class="toolbar">${btn('Kiểm tra','checkClass()','primary')}${btn('Loài tiếp theo','nextClass()')}${btn('Gợi ý','classHint()')}</div><div id="classFb">${classResult}</div><p class="muted">Các nhóm mô tả các đại diện trong bài; không khái quát cho mọi loài cá hay lưỡng cư.</p>`;classChoice=null;}
+let classChoice=null;function classGroup(f,b,el){classChoice=[f,b];document.querySelectorAll('.matrixcell').forEach(x=>x.classList.toggle('selected',x===el));}
+function checkClass(){if(!classChoice||$('classMilk').value===''){$('classFb').innerHTML=note('Chọn cả nhóm và đặc điểm nuôi con.',false);return;}const a=animals.find(a=>a.key===classQueue[classAt]);const ok=classChoice[0]===a.fert&&classChoice[1]===a.birth&&+$('classMilk').value===a.milk;$('classFb').innerHTML=note(ok?'Chính xác! '+traitText('fert',a.fert)+' · '+traitText('birth',a.birth)+' · '+traitText('milk',a.milk):'Chưa đúng. Xem lại từng tiêu chí riêng biệt, rồi thử lại.',ok);if(ok){progress.class[a.key]=true;saveProgress();}}
+function nextClass(){classAt=(classAt+1)%classQueue.length;renderClass();}function classHint(){const a=animals.find(a=>a.key===classQueue[classAt]);$('classFb').innerHTML=note(a.milk?'Loài này nuôi con bằng sữa. Hãy suy nghĩ thêm về cách con non ra đời.':a.birth?'Con non ra đời trực tiếp.':'Con non nở từ trứng. Hãy xác định thụ tinh xảy ra ở đâu.',false);}
+function classFilter(){const rows=animals.filter(a=>['fert','birth','milk'].every(k=>$('filter'+k).value==='all'||+$('filter'+k).value===a[k]));$('classTable').innerHTML=`<p class="muted">${rows.length} loài phù hợp</p><div class="scroll"><table><thead><tr><th>Animal</th><th>Fertilisation</th><th>Birth</th><th>Milk</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${a.en} — ${a.vi}</td><td>${traitText('fert',a.fert)}</td><td>${traitText('birth',a.birth)}</td><td>${traitText('milk',a.milk)}</td></tr>`).join('')}</tbody></table></div>`;}
+$('classPlay').onclick=()=>{classMode='play';renderClass();};$('classBrowse').onclick=()=>{classMode='browse';renderClass();};
+const cases=[
+['platypus',['carp','frog','dolphin','platypus'],[['I have internal fertilisation.','Tôi thụ tinh trong.','fert',1],['I feed my young with milk.','Tôi nuôi con bằng sữa.','milk',1],['My young hatch from eggs.','Con non nở từ trứng.','birth',0]]],
+['frog',['frog','chicken','rabbit','carp'],[['My young hatch from eggs.','Con non nở từ trứng.','birth',0],['Fertilisation takes place in water.','Thụ tinh diễn ra trong nước.','fert',0],['My young are tadpoles.','Con non là nòng nọc.','key','frog']]],
+['chicken',['carp','chicken','platypus','cow'],[['I lay eggs.','Tôi đẻ trứng.','birth',0],['I have internal fertilisation.','Tôi thụ tinh trong.','fert',1],['I do not feed young with milk.','Tôi không nuôi con bằng sữa.','milk',0]]],
+['dolphin',['carp','dolphin','platypus','penguin'],[['I feed my young with milk.','Tôi nuôi con bằng sữa.','milk',1],['My young are born alive.','Tôi đẻ con.','birth',1]]],
+['rabbit',['rabbit','chicken','frog','elephant'],[['I have internal fertilisation.','Tôi thụ tinh trong.','fert',1],['My young are born alive.','Tôi đẻ con.','birth',1],['My young are called kits.','Con non được gọi là kits.','key','rabbit']]],
+['echidna',['echidna','platypus','turtle','cow'],[['I lay eggs.','Tôi đẻ trứng.','birth',0],['I feed young with milk.','Tôi nuôi con bằng sữa.','milk',1],['I have spines on my back.','Tôi có gai trên lưng.','key','echidna']]],
+['carp',['carp','chicken','frog','dolphin'],[['I have external fertilisation.','Tôi thụ tinh ngoài.','fert',0],['My young grow into fish.','Con non phát triển thành cá.','key','carp']]],
+['penguin',['penguin','dolphin','platypus','turtle'],[['I lay eggs.','Tôi đẻ trứng.','birth',0],['I do not feed young with milk.','Tôi không nuôi con bằng sữa.','milk',0],['I am a bird that cannot fly.','Tôi là chim không biết bay.','key','penguin']]]];
+let caseIdx=0,clueN=1,eliminated=new Set(),suspect='',detectFb='',caseSolved=false;
+function currentCase(){return cases[caseIdx];}function matching(){const c=currentCase();return c[1].filter(k=>{const a=animals.find(x=>x.key===k);return c[2].slice(0,clueN).every(x=>a[x[2]]===x[3]);});}
+function renderDetect(){const c=currentCase();$('detectWork').innerHTML=`<div class="toolbar between"><h3>Hồ sơ ${caseIdx+1}/${cases.length}</h3>${btn('Hồ sơ tiếp theo','nextCase()')}</div><p>Mở manh mối khi cần. Đánh dấu loại trừ những loài không phù hợp; sau đó chọn một nghi phạm còn lại.</p><div class="clues">${c[2].map((v,i)=>`<div class="clue ${i<clueN?'':'locked'}"><small>CLUE ${i+1}</small>${i<clueN?`<strong>${v[0]}</strong><span>${v[1]}</span>`:'<span>Chưa mở</span>'}</div>`).join('')}</div><div class="toolbar"><button onclick="revealClue()" ${clueN===c[2].length?'disabled':''}>Mở thêm manh mối</button>${btn('Kiểm tra loại trừ','checkElimination()')}</div><div class="suspects">${c[1].map(k=>{const a=animals.find(x=>x.key===k);return `<div class="suspect ${eliminated.has(k)?'excluded':''} ${suspect===k?'selected':''}"><strong>${a.en}</strong><span>${a.vi}</span><button onclick="toggleExclude('${k}')">${eliminated.has(k)?'Khôi phục':'Loại trừ'}</button><button onclick="chooseSuspect('${k}')" ${eliminated.has(k)?'disabled':''}>${suspect===k?'Đã chọn':'Chọn'}</button></div>`;}).join('')}</div>${btn('Kiểm tra suy luận','checkDetect()','primary')}<div id="detectFb">${detectFb}</div><p class="muted">Kết luận chỉ xét các loài trong hồ sơ.</p>`;}
+function revealClue(){clueN=Math.min(currentCase()[2].length,clueN+1);detectFb='';renderDetect();}function toggleExclude(k){eliminated.has(k)?eliminated.delete(k):eliminated.add(k);if(eliminated.has(suspect))suspect='';detectFb='';renderDetect();}function chooseSuspect(k){suspect=k;detectFb='';renderDetect();}function nextCase(){caseIdx=(caseIdx+1)%cases.length;clueN=1;eliminated=new Set();suspect='';detectFb='';caseSolved=false;renderDetect();}
+function checkElimination(){const m=matching(),wrong=[...eliminated].filter(k=>m.includes(k)),left=currentCase()[1].filter(k=>!m.includes(k)&&!eliminated.has(k));detectFb=note(wrong.length?'Có loài bị loại dù vẫn phù hợp dữ kiện.':left.length?'Vẫn còn loài không phù hợp chưa bị loại.':'Các quyết định loại trừ phù hợp với manh mối đang mở.',!wrong.length&&!left.length);renderDetect();}
+function checkDetect(){const m=matching();if(!suspect)detectFb=note('Hãy chọn một loài.',false);else if(!m.includes(suspect))detectFb=note('Loài này không phù hợp với mọi manh mối đang mở.',false);else if(m.length!==1)detectFb=note('Lựa chọn phù hợp nhưng chưa đủ dữ kiện để kết luận duy nhất.',false);else {detectFb=note('Chính xác! Các manh mối phân biệt được loài này trong hồ sơ.',true);progress.detect[caseIdx]=true;saveProgress();}renderDetect();}
+const myths=[['All mammals give birth to live young.',false,'Some mammals, such as platypuses, lay eggs.','All mammals lay eggs.'],['All oviparous animals have external fertilisation.',false,'Some egg-laying animals have internal fertilisation.','All egg-laying animals give birth.'],['Every chicken egg can develop into a chick.',false,'An unfertilised chicken egg cannot develop into a chick.','Every egg hatches if it is warm.'],['All animals living in water are fish.',false,'Dolphins live in water but are mammals.','All fish are mammals.'],['Both chickens and rabbits develop from zygotes.',true,'',''],['A platypus is a mammal.',true,'',''],['A chicken embryo gets nutrients from its egg.',true,'',''],['Fertilisation and hatching are the same process.',false,'Fertilisation forms a zygote; hatching is when a young animal emerges from an egg.','Hatching forms a zygote.']];let mythIdx=0,mythPhase=0,mythFb='';
+function renderMyth(){const m=myths[mythIdx];$('mythWork').innerHTML=`<p class="eyebrow">${mythIdx+1}/${myths.length}</p><h4>${m[0]}</h4>${mythPhase===0?`<div class="toolbar">${btn('True','mythAnswer(true)')}${btn('False','mythAnswer(false)')}</div>`:mythPhase===1?`<p>Chọn cách sửa nhận định:</p>${(mythIdx%2?[1,0]:[0,1]).map(i=>btn(m[i+2],`mythFix(${i})`,'answer')).join('')}`:''}<div>${mythFb}</div>${btn('Nhận định tiếp theo','nextMyth()')}`;}
+function mythAnswer(v){const m=myths[mythIdx];if(v!==m[1]){mythFb=note('Chưa đúng. Hãy nghĩ đến một ví dụ hoặc phản ví dụ.',false);}else if(!v){mythPhase=1;mythFb=note('Đúng, nhận định sai. Hãy sửa lại.',true);}else{mythPhase=2;mythFb=note('Chính xác!',true);progress.myth[mythIdx]=true;saveProgress();}renderMyth();}function mythFix(i){if(i===0){mythPhase=2;mythFb=note(myths[mythIdx][2],true);progress.myth[mythIdx]=true;saveProgress();}else mythFb=note('Cách sửa chưa chính xác. Thử lại.',false);renderMyth();}function nextMyth(){mythIdx=(mythIdx+1)%myths.length;mythPhase=0;mythFb='';renderMyth();}
+const groups={'Tất cả':vocabList.map((_,i)=>i),'General':[0,5,18],'Types':[1,2,3,4],'Fertilisation':[6,7,8,12,13,19],'Development':[9,10,11,14,15,16],'Nutrition':[17]};
+const defs=['Animals produce offspring.','A way of reproducing by laying eggs.','A way of reproducing in which young are born alive.','Laying eggs.','Giving birth to live young.','Young produced by parents.','A male reproductive cell.','A female reproductive cell.','The joining of a sperm cell and an egg cell.','A cell formed by fertilisation.','An early stage of animal development.','A later stage of development before birth in mammals such as rabbits.','Fertilisation outside the female body.','Fertilisation inside the female body.','To come out of an egg.','A young stage that looks different from the adult.','The period during which offspring develop inside the mother before birth.','A substance needed for growth and development.','An animal that feeds its young with milk.','Not joined with a sperm cell.'];
+const ipa=['ˌriːprəˈdʌkʃən','ˌəʊvɪˈpærəti','ˌvɪvɪˈpærəti','əʊˈvɪpərəs','vɪˈvɪpərəs','ˈɒfsprɪŋ','spɜːm','eɡ sel','ˌfɜːtɪlaɪˈzeɪʃən','ˈzaɪɡəʊt','ˈembriəʊ','ˈfiːtəs','ɪkˈstɜːnəl ˌfɜːtɪlaɪˈzeɪʃən','ɪnˈtɜːnəl ˌfɜːtɪlaɪˈzeɪʃən','hætʃ','ˈlɑːvə','dʒeˈsteɪʃən','ˈnjuːtriənt','ˈmæməl','ʌnˈfɜːtɪlaɪzd'];
+const sentence=['Animals need ______ to continue their species.','Egg-laying as a reproductive type is called ______.','Giving birth to live young is a form of ______.','A hen is an ______ animal.','A rabbit is a ______ animal.','Young produced by parents are called ______.','A ______ cell is a male reproductive cell.','A female reproductive cell is an ______.','The joining of sperm and egg cells is called ______.','Fertilisation produces a ______.','A zygote develops into an ______.','A rabbit embryo develops into a ______ before birth.','Carp release eggs and sperm into water for ______.','In chickens, ______ occurs inside the female.','Chicks ______ from eggs.','A tadpole is a ______.','The period before a rabbit gives birth is called ______.','A substance needed for growth is a ______.','An animal that feeds its young milk is a ______.','A chicken egg that has not been fertilised is ______.'];
+let vMode='flash',vGroup='Tất cả',vOnly=false,vIdx=0,vFlip=false,vOpts=[],vFb='',vDone=false;
+function vIds(){const l=groups[vGroup];return vOnly?l.filter(i=>progress.words[i]!=='known'):l;}
+function wordArt(i){let k=[1,3,14,19].includes(i)?'chicken':[2,4,11,16,18].includes(i)?'rabbit':i===15?'frog':'carp';if([6,7,8,9,12,13,17,19].includes(i)){let a='<svg viewBox="0 0 360 150" role="img" aria-label="Sơ đồ tế bào minh họa"><rect width="360" height="150" rx="16" fill="#dceff1"/>';a+=circ(190,75,42,'#f9dda0','#ad8252')+circ(190,75,13,'#cf985f');if([6,8,12,13].includes(i))a+=path('M42 68 Q65 92 90 69 Q105 55 123 74','none','#477e9e',3)+oval(127,74,8,5,'#477e9e');if(i===9)a+=circ(190,75,17,'#cf985f','#8f5e41');if(i===17)a+=circ(180,102,10,'#f4bf39')+circ(211,97,7,'#f4bf39');return a+'</svg>';}return stageArt(k,[1,3,10].includes(i)?.23:[14,15].includes(i)?.5:[11,16].includes(i)?.4:.8,0);}
+function setupV(){vIdx=0;vFlip=false;vFb='';vDone=false;makeVOpts();renderV();}function makeVOpts(){const ids=vIds(),i=ids[vIdx];vOpts=i===undefined?[]:shuffle([i,...shuffle(vocabList.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);}
+function renderV(){$('vModes').innerHTML=[['flash','Flashcards'],['match','Ghép nghĩa'],['blank','Điền từ'],['listen','Nghe và chọn']].map(([k,l])=>btn(l,`setVMode('${k}')`,k===vMode?'primary':'')).join('');const ids=vIds(),i=ids[vIdx],w=vocabList[i];$('vWork').innerHTML=`<div class="toolbar"><label>Nhóm từ <select id="vGroupSel" onchange="setVGroup(this.value)">${Object.keys(groups).map(g=>`<option ${g===vGroup?'selected':''}>${g}</option>`).join('')}</select></label><label><input type="checkbox" ${vOnly?'checked':''} onchange="setVOnly(this.checked)"> Chỉ từ cần ôn</label><span class="muted">Đã đánh dấu nhớ: ${Object.values(progress.words).filter(x=>x==='known').length}/20</span></div>`+(w?`<p class="eyebrow">${vIdx+1}/${ids.length} · ${vMode==='flash'?'Study': 'Practice'}</p>${vMode==='flash'?`<div class="two"><div class="art">${wordArt(i)}</div><div><button class="wordcard" onclick="flipV()"><small>${w.pos} · ${vFlip?'Vietnamese':'English'}</small><strong>${vFlip?w.vi:w.en}</strong><span>${vFlip?defs[i]:('/'+ipa[i]+'/')}</span><span>Nhấn để lật thẻ</span></button><p>${defs[i]}</p><p class="muted">${w.hint}</p><div class="toolbar">${btn('Phát âm','speakWord()')}${btn('Đã nhớ','markWord(true)','primary')}${btn('Cần ôn lại','markWord(false)')}</div></div></div>`:`<h3>${vMode==='match'?w.en:vMode==='blank'?sentence[i]:'Listen and choose the word'}</h3>${vMode==='listen'?btn('Nghe từ','speakWord()','primary'):''}<div class="answers">${vOpts.map(j=>`<button class="answer" onclick="answerV(${j})" ${vDone?'disabled':''}>${vMode==='match'?vocabList[j].vi:vocabList[j].en}</button>`).join('')}</div><div id="vFb">${vFb}</div>`}<div class="toolbar">${btn('Trước','nextV(-1)')}${btn('Tiếp theo','nextV(1)')}</div>`:'<p>Đã hoàn thành nhóm từ cần ôn. Bỏ bộ lọc để học lại.</p>');}
+function setVMode(k){vMode=k;setupV();}function setVGroup(k){vGroup=k;setupV();}function setVOnly(v){vOnly=v;setupV();}function flipV(){vFlip=!vFlip;renderV();}function markWord(ok){const i=vIds()[vIdx];progress.words[i]=ok?'known':'review';saveProgress();if(vOnly&&ok){vIdx=Math.min(vIdx,Math.max(0,vIds().length-1));vFlip=false;makeVOpts();renderV();}else nextV(1);}function nextV(d){const n=vIds().length;if(!n)return;vIdx=(vIdx+d+n)%n;vFlip=false;vFb='';vDone=false;makeVOpts();renderV();}function speakWord(){const w=vocabList[vIds()[vIdx]];if(!('speechSynthesis'in window)||!w){return;}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.en);u.lang='en-GB';u.rate=.85;u.onerror=()=>{const el=$('vFb');if(el)el.textContent='Thiết bị chưa có giọng đọc phù hợp.';};speechSynthesis.speak(u);}catch(e){}}function answerV(j){const i=vIds()[vIdx],ok=j===i;vFb=note(ok?'Chính xác! '+vocabList[i].en+' — '+vocabList[i].vi:'Chưa đúng. Hãy nghe hoặc đọc lại và thử tiếp.',ok);vDone=ok;if(ok){progress.vPractice[vMode+'-'+i]=true;saveProgress();}renderV();}
+const extra=[
+['M1','Which animal is a mammal?',['Carp','Rabbit','Chicken','Frog'],1,'Thỏ nuôi con bằng sữa.'],['M1','What is an egg-laying animal called?',['Viviparous','Oviparous','Unfertilised','Larva'],1,'Oviparous nghĩa là đẻ trứng.'],['M1','Which cell is a female reproductive cell?',['Sperm','Egg cell','Foetus','Larva'],1,'Egg cell là tế bào trứng.'],['M1','What is hatching?',['An animal emerging from an egg','A sperm joining an egg','A mother feeding milk','A zygote dividing'],0,'Hatch là nở từ trứng.'],
+['M2','Which is the main nutrient store for a chick before hatching?',['Eggshell','Yolk','Air','Water outside the egg'],1,'Lòng đỏ cung cấp phần lớn chất dinh dưỡng.'],['M2','Which stage comes after a tadpole grows legs?',['Egg','Zygote','Froglet','Adult fish'],2,'Nòng nọc mọc chân rồi phát triển thành ếch con.'],['M2','Why is a platypus a mammal?',['It swims','It lays eggs','It feeds young with milk','It has a bill'],2,'Nuôi con bằng sữa là đặc điểm của động vật có vú.'],['M3','A dolphin lives in water. Which evidence best shows it is a mammal?',['It swims','It has fins','It feeds its young with milk','It lives in the sea'],2,'Môi trường sống không quyết định nhóm động vật.'],['M3','A chicken egg is warm but unfertilised. What happens in the model?',['It forms a zygote','It becomes a chick','It does not form a zygote','It becomes a larva'],2,'Ấp trứng không thay thế thụ tinh.'],['M3','An animal lays eggs after internal fertilisation. Which animal fits?',['Carp','Chicken','Rabbit','Cow'],1,'Gà thụ tinh trong và đẻ trứng.'],['M3','A student compares two species. Which pair differs in birth type but both feed young with milk?',['Carp and frog','Chicken and duck','Rabbit and platypus','Cow and rabbit'],2,'Thỏ đẻ con, thú mỏ vịt đẻ trứng.'],['M4','A class changes water flow after fertilisation. Two eggs leave the observed area. What can be concluded?',['Both eggs are dead','Neither was fertilised','They left the observed area; their fate is unknown','All eggs in nature survive'],2,'Không quan sát được không có nghĩa là đã chết.'],['M4','To test the effect of water flow alone, what should be kept the same?',['Species and sperm availability','Change species and sperm','Change all conditions','No need to control conditions'],0,'Chỉ thay đổi một biến khi so sánh.'],['M4','Two animals lay eggs and feed young with milk. Can these clues identify one unique species in nature?',['Yes, always a platypus','No, an echidna also fits','Yes, always a chicken','No, neither is a mammal'],1,'Cần thêm dữ kiện để phân biệt thú mỏ vịt và thú lông nhím.'],['M4','A student says all animals that lay eggs have external fertilisation. Which pair gives a counterexample?',['Carp and frog','Chicken and turtle','Cow and rabbit','Dolphin and elephant'],1,'Gà và rùa đẻ trứng nhưng thụ tinh trong.'],['M4','A model predicts four young fish in a group of six eggs. Why should we not claim the same fraction in a real pond?',['All models are useless','The model uses simplified assumptions','Every pond has exactly six eggs','All fish develop at the same rate'],1,'Mô hình giản lược không phải dữ liệu đo ngoài tự nhiên.']];
+extra.forEach(([level,q,opts,ans,exp],i)=>quizQuestions.push({id:i+9,level,q,opts,ans,exp}));
+let qLevel='all',qSet=[],qAnswers={},qIdx=0,qComplete=false;
+function newQuiz(){qSet=(qLevel==='all'?shuffle(['M1','M2','M3','M4'].flatMap(l=>shuffle(quizQuestions.filter(q=>q.level===l)).slice(0,2))):shuffle(quizQuestions.filter(q=>q.level===qLevel)).slice(0,6)).map(q=>({...q,order:shuffle(q.opts.map((_,i)=>i))}));qAnswers={};qIdx=0;qComplete=false;renderQ();}
+function renderQ(){$('qControls').innerHTML=`<label>Cấp độ <select onchange="qLevel=this.value;newQuiz()">${['all','M1','M2','M3','M4'].map(x=>`<option value="${x}" ${qLevel===x?'selected':''}>${x==='all'?'Tất cả':x}</option>`).join('')}</select></label>${btn('Lượt mới','newQuiz()')}<span class="muted">Ngân hàng ${quizQuestions.length} câu · Mỗi lượt xáo trộn câu và đáp án</span>`;const score=qSet.filter(q=>qAnswers[q.id]===q.ans).length;const q=qSet[qIdx];$('qWork').innerHTML=qComplete?`<h3>Kết quả: ${score}/${qSet.length}</h3><div class="facts">${['M1','M2','M3','M4'].map(l=>{const a=qSet.filter(q=>q.level===l);return a.length?`${l}: ${a.filter(q=>qAnswers[q.id]===q.ans).length}/${a.length}`:'';}).filter(Boolean).join(' · ')}</div><h4>Ôn lại câu chưa đúng</h4>${qSet.filter(q=>qAnswers[q.id]!==q.ans).map(q=>`<div class="question"><strong>${q.q}</strong><p>${q.exp}</p></div>`).join('')||'<p>Hoàn thành tốt tất cả câu trong lượt này.</p>'}${btn('Lượt luyện mới','newQuiz()','primary')}`:`<p class="eyebrow">${qIdx+1}/${qSet.length} · ${q.level} · Đúng ${score}</p><h3>${q.q}</h3><div class="answers">${q.order.map(j=>`<button class="answer ${qAnswers[q.id]!==undefined?(j===q.ans?'correct':j===qAnswers[q.id]?'incorrect':''):''}" ${qAnswers[q.id]!==undefined?'disabled':''} onclick="answerQ(${j})">${q.opts[j].replace(/^[A-D]\.\s*/,'')}</button>`).join('')}</div>${qAnswers[q.id]!==undefined?note(q.exp,qAnswers[q.id]===q.ans):''}<div class="toolbar"><button ${qAnswers[q.id]===undefined?'disabled':''} class="primary" onclick="nextQ()">${qIdx===qSet.length-1?'Xem kết quả':'Câu tiếp theo'}</button></div>`;}
+function answerQ(i){const q=qSet[qIdx];if(qAnswers[q.id]!==undefined)return;qAnswers[q.id]=i;progress.quiz[q.id]=i===q.ans;saveProgress();renderQ();}function nextQ(){if(qIdx===qSet.length-1)qComplete=true;else qIdx++;renderQ();}
+function renderProgress(){$('progressBody').innerHTML=`<table><tbody>${[['Thí nghiệm hoàn thành',runs.length],['Vòng đời đã chạy',progress.cycles.length+'/5'],['Sắp xếp vòng đời đúng',Object.keys(progress.puzzles).length+'/5'],['Phân loại đúng',Object.keys(progress.class).length+'/16'],['Hồ sơ đã giải',Object.keys(progress.detect).length+'/8'],['Nhận định đã sửa / xác nhận',Object.keys(progress.myth).length+'/8'],['Từ đã đánh dấu nhớ',Object.values(progress.words).filter(x=>x==='known').length+'/20'],['Lượt luyện từ đúng theo dạng',Object.keys(progress.vPractice).length],['Câu tổng hợp đúng gần nhất',Object.values(progress.quiz).filter(Boolean).length+'/24']].map(([a,b])=>`<tr><td>${a}</td><td><strong>${b}</strong></td></tr>`).join('')}</tbody></table><p class="muted">Tiến độ lưu cục bộ trên trình duyệt nếu bộ nhớ được cho phép; không gửi dữ liệu lên máy chủ. Đánh dấu nhớ là tự đánh giá.</p>`;}
+$('progressBtn').onclick=()=>{renderProgress();$('progressPanel').classList.remove('hidden');$('progressPanel').scrollIntoView({behavior:'smooth'});};$('closeProgress').onclick=()=>$('progressPanel').classList.add('hidden');$('exportProgress').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(progress,null,2)],{type:'application/json'}));a.download='KHDS5-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('resetProgress').onclick=()=>{if(confirm('Xóa tiến độ trên thiết bị này?')){try{localStorage.removeItem('khds5-v3');}catch(e){}location.reload();}};
+$('teacher').onclick=()=>{const on=document.body.classList.toggle('project');$('teacher').textContent=on?'Thoát trình chiếu':'Chế độ trình chiếu';resizeCanvas();};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.activeTab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!=='tab-'+state.activeTab));state.simRunning=false;cycleRunning=false;cmpRunning=false;updateLabTexts();if(state.activeTab==='lab')resizeCanvas();if(state.activeTab==='lifecycle'){renderCycle();renderCmp();}window.scrollTo(0,0);});
+$('labExplain').innerHTML=btn('Có, chắc chắn đã chết','labExplainAnswer(false)')+btn('Không, chưa biết kết quả sau khi trôi đi','labExplainAnswer(true)')+'<div id="explainFb"></div>';function labExplainAnswer(ok){$('explainFb').innerHTML=note(ok?'Đúng. Ra khỏi vùng quan sát không đồng nghĩa với chết.':'Hãy phân biệt điều quan sát được và điều chưa có bằng chứng.',ok);}
+initLabEntities();updateLabTexts();resizeCanvas();setAnatomy('frog_egg');renderRuns();requestAnimationFrame(animateLab);selectSpecies('frog');cmpSetup();requestAnimationFrame(cycleTick);renderClass();renderDetect();renderMyth();setupV();newQuiz();
+
+</script></body></html>
